@@ -1,0 +1,10 @@
+# Python 运行产生的缓存，不用上传
+__pycache__/
+*.pyc
+
+# 本地实验记录（以后正式记录走 SwanLab）
+records/experiments_log.jsonl
+
+# 数据文件可能很大，先不进仓库，11月9日拿到官方数据再商量
+data/*
+!data/.gitkeep
