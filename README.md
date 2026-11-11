@@ -16,7 +16,7 @@ py -3.12 -m venv .venv
 
 固定演示中，正常批次显示 keep。变化批次报告第 1、2 列变化并尝试训练，候选未通过独立验证时显示 rollback。实验编号对应本机 records/experiments_log.jsonl 中的记录。
 
-当前本机 82 项测试通过。缺少官方包的源码副本中，75 项通过，7 项真实包相关测试跳过。SwanLab 成功时显示 Offline recording check PASSED，回执位于 data/local_records/swanlab_setup_check.json。
+仓库保留两个核心测试文件，共 53 项检查全部通过，涵盖默认检测、更新判断、记录及主流程保护。官方包与扩展模拟的测试代码在成员三本地归档。SwanLab 成功时显示 Offline recording check PASSED，回执位于 data/local_records/swanlab_setup_check.json。
 
 ## 官方模型与辅助实验
 
@@ -29,7 +29,7 @@ py -3.12 -m venv .venv
 - agent/ 由组长负责，本次 run_cycle.py 包含独立验证和模型保护的修复建议，需组长审阅整合。
 - models/ 由成员二负责，目前包含原始最近质心分类演示。
 - drift/ 与 records/ 由成员三负责，包含检测、诊断、更新建议、门控、实验记录及验证程序。
-- tests/ 用于功能和回归检查。
+- tests/ 仅保留 test_member3.py（核心模块）与 test_safe_cycle.py（主流程保护）。
 - data/ 放本机数据和运行产物。
 - docs/ 保留团队原有材料及当前交接说明。
 
