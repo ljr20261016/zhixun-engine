@@ -1,0 +1,15 @@
+{
+  "version": "member3-v1.3.1",
+  "tests": 80,
+  "full_local_passed": 80,
+  "clean_export_passed": 73,
+  "clean_export_skipped": 7,
+  "clean_export_demo_passed": true,
+  "official_checkpoint_bridge_profiles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "platform": "Windows Python 3.12",
+  "scope": "local integration and failure-path regression checks; not official platform acceptance"
+}

@@ -1,0 +1,2 @@
+# Member 3 experiment tracking dependency; install into the project .venv.
+swanlab==0.10.5

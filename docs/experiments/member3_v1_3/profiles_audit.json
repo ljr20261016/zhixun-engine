@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "runs": 315,
+  "batches": 1470,
+  "checks": [
+    "source and row/device isolation",
+    "initial scaler",
+    "common initialization",
+    "prediction before feedback and training",
+    "all cached predictions and scores recomputed",
+    "gradient-ID boundaries",
+    "one-epoch lineage and gate decisions recomputed",
+    "no final-batch update",
+    "aggregate score recomputed"
+  ],
+  "limits": [
+    "Does not certify real-world temporal validity, causal diagnosis, official protocol or absence of prior researcher exposure.",
+    "Does not replay gradient fitting; verifies declared gradient IDs, saved lineage and model predictions."
+  ]
+}

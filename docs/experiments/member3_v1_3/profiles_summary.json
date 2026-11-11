@@ -1,0 +1,586 @@
+{
+  "plan": {
+    "version": "member3.expanded.v1",
+    "profiles": [
+      "A",
+      "B",
+      "C"
+    ],
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "scenarios": [
+      "stationary",
+      "abrupt_offset",
+      "gradual_offset"
+    ],
+    "strategies": [
+      "static",
+      "fixed_gated",
+      "random_gated",
+      "performance_only_gated",
+      "ks_performance_gated",
+      "psi_performance_gated",
+      "enhanced_performance_gated"
+    ],
+    "thresholds": {
+      "ks": 0.4,
+      "psi": 0.8,
+      "enhanced": 0.4
+    },
+    "source": "public/train.jsonl ONLY; official validation not loaded",
+    "initialization": "fresh model; no official trained weight initialization",
+    "initial_epochs": 20,
+    "candidate_epochs": 1,
+    "learning_rate": 0.003,
+    "device_cap_rows": {
+      "B": 64,
+      "C": 16
+    },
+    "maximum_updates": 2,
+    "last_batch_update": false,
+    "driver_sha256": "sha256:1efa18499dd45e77b385522b720098b768db3d8a8ce6d63d487e537f89348f28",
+    "gate": "separate cohort transformed to current synthetic condition identically for every arm; optimistic synthetic oracle",
+    "limitations": [
+      "A is stratified random split; B/C random whole-device split, not physical temporal order.",
+      "RUL rows are uniformly thinned per device, not representative full-stream scoring.",
+      "Caps are equal but actual attempted updates can differ; random schedule is fixed before feedback.",
+      "Public data previously explored; no untouched external or hidden test; no official score."
+    ]
+  },
+  "run_count": 315,
+  "results": {
+    "A": {
+      "stationary": {
+        "static": {
+          "primary_mean": 0.9128437981111458,
+          "primary_min": 0.9047806306635836,
+          "primary_max": 0.9175996553935626,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 6.16000070294831e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 0.9162598761792387,
+          "primary_min": 0.9004531463689537,
+          "primary_max": 0.9390075300286568,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0016354600007616681,
+          "mean_monitoring_seconds": 6.040000880602747e-06
+        },
+        "random_gated": {
+          "primary_mean": 0.9162598761792387,
+          "primary_min": 0.9004531463689537,
+          "primary_max": 0.9390075300286568,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0018104399998264853,
+          "mean_monitoring_seconds": 5.5799988331273195e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 0.9128437981111458,
+          "primary_min": 0.9047806306635836,
+          "primary_max": 0.9175996553935626,
+          "mean_training_attempts": 0.4,
+          "mean_training_seconds": 0.00034444000011717434,
+          "mean_monitoring_seconds": 5.879999662283808e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 0.9128437981111458,
+          "primary_min": 0.9047806306635836,
+          "primary_max": 0.9175996553935626,
+          "mean_training_attempts": 0.4,
+          "mean_training_seconds": 0.00031869999984337485,
+          "mean_monitoring_seconds": 0.3633231000003434
+        },
+        "psi_performance_gated": {
+          "primary_mean": 0.9128437981111458,
+          "primary_min": 0.9047806306635836,
+          "primary_max": 0.9175996553935626,
+          "mean_training_attempts": 0.4,
+          "mean_training_seconds": 0.0003387800003110897,
+          "mean_monitoring_seconds": 0.36056968000048073
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 0.9128437981111458,
+          "primary_min": 0.9047806306635836,
+          "primary_max": 0.9175996553935626,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.0005859400003828341,
+          "mean_monitoring_seconds": 0.39037564000027486
+        }
+      },
+      "abrupt_offset": {
+        "static": {
+          "primary_mean": 0.8184018446900883,
+          "primary_min": 0.7702827629433302,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.980000423733145e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 0.8137477051350399,
+          "primary_min": 0.7702827629433302,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001719020000382443,
+          "mean_monitoring_seconds": 5.899999086977914e-06
+        },
+        "random_gated": {
+          "primary_mean": 0.826685957809276,
+          "primary_min": 0.7860743504007939,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0016461199997138466,
+          "mean_monitoring_seconds": 5.9400004829512906e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 0.8287964818028185,
+          "primary_min": 0.7846264396575308,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 1.2,
+          "mean_training_seconds": 0.001100399999631918,
+          "mean_monitoring_seconds": 5.719999535358511e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 0.8305052285242235,
+          "primary_min": 0.7846264396575308,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 1.4,
+          "mean_training_seconds": 0.0012946199996804353,
+          "mean_monitoring_seconds": 0.34889354000079037
+        },
+        "psi_performance_gated": {
+          "primary_mean": 0.8322260440296757,
+          "primary_min": 0.7846264396575308,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 1.8,
+          "mean_training_seconds": 0.001680100000157836,
+          "mean_monitoring_seconds": 0.3477771400004713
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 0.8305052285242235,
+          "primary_min": 0.7846264396575308,
+          "primary_max": 0.8869185872170947,
+          "mean_training_attempts": 1.4,
+          "mean_training_seconds": 0.0012102400003641378,
+          "mean_monitoring_seconds": 0.377697519999856
+        }
+      },
+      "gradual_offset": {
+        "static": {
+          "primary_mean": 0.849806559496914,
+          "primary_min": 0.8145968622190661,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.699999019270763e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 0.8473813267815886,
+          "primary_min": 0.8145968622190661,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0014997400001448113,
+          "mean_monitoring_seconds": 6.260000736801885e-06
+        },
+        "random_gated": {
+          "primary_mean": 0.8512291601639476,
+          "primary_min": 0.8264887236335191,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0016645200001221383,
+          "mean_monitoring_seconds": 5.700000110664405e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 0.852789446000479,
+          "primary_min": 0.8295112947368909,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 1,
+          "mean_training_seconds": 0.0009573199997248594,
+          "mean_monitoring_seconds": 5.579999924520962e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 0.8509406406646111,
+          "primary_min": 0.8242118724046436,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0017709000003378605,
+          "mean_monitoring_seconds": 0.3491645200007042
+        },
+        "psi_performance_gated": {
+          "primary_mean": 0.8509406406646111,
+          "primary_min": 0.8242118724046436,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001683279999633669,
+          "mean_monitoring_seconds": 0.3458073200003128
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 0.8509406406646111,
+          "primary_min": 0.8242118724046436,
+          "primary_max": 0.9075505621130896,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0017431000000215136,
+          "mean_monitoring_seconds": 0.3801371799996559
+        }
+      }
+    },
+    "B": {
+      "stationary": {
+        "static": {
+          "primary_mean": 617.7166543328524,
+          "primary_min": 168.00197468099165,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.9400004829512906e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 615.3937078435897,
+          "primary_min": 167.9237362412098,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0012182600006781286,
+          "mean_monitoring_seconds": 4.7200006520142775e-06
+        },
+        "random_gated": {
+          "primary_mean": 615.5709920779398,
+          "primary_min": 167.9237362412098,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0013071200002741535,
+          "mean_monitoring_seconds": 5.080000119050965e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 617.3576167686367,
+          "primary_min": 166.20678685991368,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.00040783999975246843,
+          "mean_monitoring_seconds": 4.239999543642625e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 615.3937078435897,
+          "primary_min": 167.9237362412098,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0012268399997992674,
+          "mean_monitoring_seconds": 0.07181662000039069
+        },
+        "psi_performance_gated": {
+          "primary_mean": 615.3937078435897,
+          "primary_min": 167.9237362412098,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001207800000338466,
+          "mean_monitoring_seconds": 0.07172417999900063
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 615.3937078435897,
+          "primary_min": 167.9237362412098,
+          "primary_max": 964.3843911156808,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0011103200005891268,
+          "mean_monitoring_seconds": 0.10047163999952317
+        }
+      },
+      "abrupt_offset": {
+        "static": {
+          "primary_mean": 632.3990516587705,
+          "primary_min": 184.14600174024278,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 4.620000254362822e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 632.9870019086978,
+          "primary_min": 187.66708953229016,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001338960000066436,
+          "mean_monitoring_seconds": 4.439998883754015e-06
+        },
+        "random_gated": {
+          "primary_mean": 631.6771659250851,
+          "primary_min": 187.66708953229016,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0013506000006600516,
+          "mean_monitoring_seconds": 4.5400000090012325e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 632.3990516587705,
+          "primary_min": 184.14600174024278,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.0004349999999249121,
+          "mean_monitoring_seconds": 3.9599995943717655e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 632.9870019086978,
+          "primary_min": 187.66708953229016,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001157200000307057,
+          "mean_monitoring_seconds": 0.06856879999904777
+        },
+        "psi_performance_gated": {
+          "primary_mean": 632.9870019086978,
+          "primary_min": 187.66708953229016,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.001179299999421346,
+          "mean_monitoring_seconds": 0.06745285999895714
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 632.9870019086978,
+          "primary_min": 187.66708953229016,
+          "primary_max": 1003.3051163780832,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0011445800002547913,
+          "mean_monitoring_seconds": 0.09725068000079773
+        }
+      },
+      "gradual_offset": {
+        "static": {
+          "primary_mean": 628.972893442606,
+          "primary_min": 178.57762281711635,
+          "primary_max": 1007.167011341065,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.420000161393546e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 629.9403898285957,
+          "primary_min": 177.38478973141173,
+          "primary_max": 1007.1372970679466,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0013574200002040016,
+          "mean_monitoring_seconds": 4.539999645203352e-06
+        },
+        "random_gated": {
+          "primary_mean": 626.6963234086138,
+          "primary_min": 177.38478973141173,
+          "primary_max": 1007.167011341065,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0013956200000393437,
+          "mean_monitoring_seconds": 4.9600006605032835e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 628.4194390885258,
+          "primary_min": 175.81035104671471,
+          "primary_max": 1007.167011341065,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.00039495999953942373,
+          "mean_monitoring_seconds": 4.420000550453551e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 629.9403898285957,
+          "primary_min": 177.38478973141173,
+          "primary_max": 1007.1372970679466,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0012241400010680082,
+          "mean_monitoring_seconds": 0.06746617999961017
+        },
+        "psi_performance_gated": {
+          "primary_mean": 629.9403898285957,
+          "primary_min": 177.38478973141173,
+          "primary_max": 1007.1372970679466,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0013036200005444698,
+          "mean_monitoring_seconds": 0.0680828599997767
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 629.9403898285957,
+          "primary_min": 177.38478973141173,
+          "primary_max": 1007.1372970679466,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.0012311799997405614,
+          "mean_monitoring_seconds": 0.09433950000093319
+        }
+      }
+    },
+    "C": {
+      "stationary": {
+        "static": {
+          "primary_mean": 56.08424631516059,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.47043170917619,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.919999966863543e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 55.06342233816678,
+          "primary_min": 53.97525433685912,
+          "primary_max": 57.37842252206633,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.009736239999983808,
+          "mean_monitoring_seconds": 6.080001185182482e-06
+        },
+        "random_gated": {
+          "primary_mean": 55.132284670453316,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.409344981218524,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010354200001165737,
+          "mean_monitoring_seconds": 1.0340000517317095e-05
+        },
+        "performance_only_gated": {
+          "primary_mean": 56.066087347533504,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.47043170917619,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.003439079999589012,
+          "mean_monitoring_seconds": 5.859998782398179e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 56.066087347533504,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.47043170917619,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.0034493199997086776,
+          "mean_monitoring_seconds": 0.1004477800004679
+        },
+        "psi_performance_gated": {
+          "primary_mean": 56.066087347533504,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.47043170917619,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.00376955999963684,
+          "mean_monitoring_seconds": 0.09987888000359817
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 56.066087347533504,
+          "primary_min": 54.076312709546734,
+          "primary_max": 57.47043170917619,
+          "mean_training_attempts": 0.6,
+          "mean_training_seconds": 0.0036297599999670638,
+          "mean_monitoring_seconds": 0.1480383800004347
+        }
+      },
+      "abrupt_offset": {
+        "static": {
+          "primary_mean": 112.94024084447629,
+          "primary_min": 110.10250024097107,
+          "primary_max": 114.42602125567852,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.4199994337977845e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 112.84123041883784,
+          "primary_min": 110.04920395590248,
+          "primary_max": 114.42602125567852,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.008967420001499703,
+          "mean_monitoring_seconds": 6.499999290099367e-06
+        },
+        "random_gated": {
+          "primary_mean": 101.98336554678556,
+          "primary_min": 88.41990827309448,
+          "primary_max": 114.42602125567852,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010564320001140003,
+          "mean_monitoring_seconds": 6.039998334017583e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 91.37791949523226,
+          "primary_min": 83.57404030379755,
+          "primary_max": 110.10250024097107,
+          "mean_training_attempts": 1,
+          "mean_training_seconds": 0.005508820000250126,
+          "mean_monitoring_seconds": 5.980000423733145e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 86.05403945826188,
+          "primary_min": 83.48310005611918,
+          "primary_max": 89.63257667585101,
+          "mean_training_attempts": 1.2,
+          "mean_training_seconds": 0.006691479999426519,
+          "mean_monitoring_seconds": 0.09033645999988948
+        },
+        "psi_performance_gated": {
+          "primary_mean": 86.05403945826188,
+          "primary_min": 83.48310005611918,
+          "primary_max": 89.63257667585101,
+          "mean_training_attempts": 1.2,
+          "mean_training_seconds": 0.006875219998619286,
+          "mean_monitoring_seconds": 0.08980789999950503
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 86.05403945826188,
+          "primary_min": 83.48310005611918,
+          "primary_max": 89.63257667585101,
+          "mean_training_attempts": 1.2,
+          "mean_training_seconds": 0.006624059999012388,
+          "mean_monitoring_seconds": 0.13871016000121017
+        }
+      },
+      "gradual_offset": {
+        "static": {
+          "primary_mean": 125.06337303073875,
+          "primary_min": 124.07448896548652,
+          "primary_max": 126.21631888755223,
+          "mean_training_attempts": 0,
+          "mean_training_seconds": 0.0,
+          "mean_monitoring_seconds": 5.939999391557649e-06
+        },
+        "fixed_gated": {
+          "primary_mean": 87.2137638153815,
+          "primary_min": 80.9847451692347,
+          "primary_max": 99.27022339815221,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.009582760001649149,
+          "mean_monitoring_seconds": 6.099999154685065e-06
+        },
+        "random_gated": {
+          "primary_mean": 98.81528289095192,
+          "primary_min": 83.80962984549852,
+          "primary_max": 115.46297685363848,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010959740000544116,
+          "mean_monitoring_seconds": 6.480001320596784e-06
+        },
+        "performance_only_gated": {
+          "primary_mean": 84.38240543554704,
+          "primary_min": 79.93643553116084,
+          "primary_max": 90.85987131927902,
+          "mean_training_attempts": 1.6,
+          "mean_training_seconds": 0.009065279999776975,
+          "mean_monitoring_seconds": 6.179999036248773e-06
+        },
+        "ks_performance_gated": {
+          "primary_mean": 82.63122548347906,
+          "primary_min": 77.63217551084483,
+          "primary_max": 87.05249116093036,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010814039999968373,
+          "mean_monitoring_seconds": 0.08516810000292026
+        },
+        "psi_performance_gated": {
+          "primary_mean": 82.63122548347906,
+          "primary_min": 77.63217551084483,
+          "primary_max": 87.05249116093036,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010815600000933045,
+          "mean_monitoring_seconds": 0.0861393000028329
+        },
+        "enhanced_performance_gated": {
+          "primary_mean": 82.63122548347906,
+          "primary_min": 77.63217551084483,
+          "primary_max": 87.05249116093036,
+          "mean_training_attempts": 2,
+          "mean_training_seconds": 0.010775639998610132,
+          "mean_monitoring_seconds": 0.13409106000108295
+        }
+      }
+    }
+  }
+}

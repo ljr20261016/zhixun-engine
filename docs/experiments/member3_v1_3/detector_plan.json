@@ -1,0 +1,75 @@
+{
+  "calibration_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "evaluation_seeds": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139
+  ],
+  "cases": [
+    "independent_null",
+    "correlated_null",
+    "mean_shift",
+    "scale_shift",
+    "correlation_flip"
+  ],
+  "grids": {
+    "ks": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "psi": [
+      0.2,
+      0.4,
+      0.8,
+      1.2
+    ],
+    "enhanced": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ]
+  },
+  "selection": "highest average calibration positive alarm rate among candidates with <=10% alarm rate on EACH null; if none, minimum worst-null alarm rate then highest positive rate",
+  "evidence": "synthetic development calibration then disjoint random-seed evaluation, not industrial guarantee"
+}

@@ -1,0 +1,399 @@
+{
+  "results": {
+    "ks": [
+      {
+        "threshold": 0.1,
+        "worst_null_rate": 0.9,
+        "positive_rate": 0.7000000000000001,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 9,
+            "runs": 10,
+            "alarm_rate": 0.9
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 1,
+            "runs": 10,
+            "alarm_rate": 0.1
+          }
+        }
+      },
+      {
+        "threshold": 0.2,
+        "worst_null_rate": 0.7,
+        "positive_rate": 0.6666666666666666,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 7,
+            "runs": 10,
+            "alarm_rate": 0.7
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      },
+      {
+        "threshold": 0.3,
+        "worst_null_rate": 0.3,
+        "positive_rate": 0.3333333333333333,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 3,
+            "runs": 10,
+            "alarm_rate": 0.3
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      },
+      {
+        "threshold": 0.4,
+        "worst_null_rate": 0.0,
+        "positive_rate": 0.2333333333333333,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "mean_shift": {
+            "alarms": 7,
+            "runs": 10,
+            "alarm_rate": 0.7
+          },
+          "scale_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      }
+    ],
+    "psi": [
+      {
+        "threshold": 0.2,
+        "worst_null_rate": 0.8,
+        "positive_rate": 0.6666666666666666,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 8,
+            "runs": 10,
+            "alarm_rate": 0.8
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      },
+      {
+        "threshold": 0.4,
+        "worst_null_rate": 0.4,
+        "positive_rate": 0.6666666666666666,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 4,
+            "runs": 10,
+            "alarm_rate": 0.4
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      },
+      {
+        "threshold": 0.8,
+        "worst_null_rate": 0.0,
+        "positive_rate": 0.5666666666666668,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "mean_shift": {
+            "alarms": 9,
+            "runs": 10,
+            "alarm_rate": 0.9
+          },
+          "scale_shift": {
+            "alarms": 8,
+            "runs": 10,
+            "alarm_rate": 0.8
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      },
+      {
+        "threshold": 1.2,
+        "worst_null_rate": 0.0,
+        "positive_rate": 0.0,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "mean_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "scale_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlation_flip": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          }
+        }
+      }
+    ],
+    "enhanced": [
+      {
+        "threshold": 0.1,
+        "worst_null_rate": 0.9,
+        "positive_rate": 1.0,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 9,
+            "runs": 10,
+            "alarm_rate": 0.9
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.2,
+        "worst_null_rate": 0.7,
+        "positive_rate": 1.0,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 7,
+            "runs": 10,
+            "alarm_rate": 0.7
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "correlation_flip": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.3,
+        "worst_null_rate": 0.3,
+        "positive_rate": 0.6666666666666666,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 3,
+            "runs": 10,
+            "alarm_rate": 0.3
+          },
+          "mean_shift": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          },
+          "scale_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlation_flip": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.4,
+        "worst_null_rate": 0.1,
+        "positive_rate": 0.5666666666666667,
+        "cases": {
+          "independent_null": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlated_null": {
+            "alarms": 1,
+            "runs": 10,
+            "alarm_rate": 0.1
+          },
+          "mean_shift": {
+            "alarms": 7,
+            "runs": 10,
+            "alarm_rate": 0.7
+          },
+          "scale_shift": {
+            "alarms": 0,
+            "runs": 10,
+            "alarm_rate": 0.0
+          },
+          "correlation_flip": {
+            "alarms": 10,
+            "runs": 10,
+            "alarm_rate": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "selected": {
+    "ks": 0.4,
+    "psi": 0.8,
+    "enhanced": 0.4
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": "member3.expanded.v1",
+  "profiles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "scenarios": [
+    "stationary",
+    "abrupt_offset",
+    "gradual_offset"
+  ],
+  "strategies": [
+    "static",
+    "fixed_gated",
+    "random_gated",
+    "performance_only_gated",
+    "ks_performance_gated",
+    "psi_performance_gated",
+    "enhanced_performance_gated"
+  ],
+  "thresholds": {
+    "ks": 0.4,
+    "psi": 0.8,
+    "enhanced": 0.4
+  },
+  "source": "public/train.jsonl ONLY; official validation not loaded",
+  "initialization": "fresh model; no official trained weight initialization",
+  "initial_epochs": 20,
+  "candidate_epochs": 1,
+  "learning_rate": 0.003,
+  "device_cap_rows": {
+    "B": 64,
+    "C": 16
+  },
+  "maximum_updates": 2,
+  "last_batch_update": false,
+  "driver_sha256": "sha256:1efa18499dd45e77b385522b720098b768db3d8a8ce6d63d487e537f89348f28",
+  "gate": "separate cohort transformed to current synthetic condition identically for every arm; optimistic synthetic oracle",
+  "limitations": [
+    "A is stratified random split; B/C random whole-device split, not physical temporal order.",
+    "RUL rows are uniformly thinned per device, not representative full-stream scoring.",
+    "Caps are equal but actual attempted updates can differ; random schedule is fixed before feedback.",
+    "Public data previously explored; no untouched external or hidden test; no official score."
+  ]
+}
