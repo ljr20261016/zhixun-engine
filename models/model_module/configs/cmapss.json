@@ -1,0 +1,1 @@
+{"profile":"C","task":"regression","primary_metric":"rmse","unit":"cycles","learning_rate":0.0003,"epochs":3,"batch_size":256,"round_limit":10}
