@@ -1,0 +1,1 @@
+{"profile":"A","task":"classification","primary_metric":"macro_f1","learning_rate":0.003,"epochs":3,"batch_size":128,"round_limit":10}

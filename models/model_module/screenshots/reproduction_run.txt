@@ -1,0 +1,12 @@
+Python 3.10.20 | NumPy 1.26.4 | CPU | bundled public splits
+gas     reproduced {'macro_f1': 0.7140297220788709, 'accuracy': 0.8786173633440515}  |  parameters=4326
+bearing reproduced {'rmse': 681.1598326043113, 'mae': 563.1058414514887}  |  parameters=865
+cmapss  reproduced {'rmse': 52.86857256611152, 'mae': 38.899829826663556}  |  parameters=833
+gas     trial 1  lr=0.0003  success  {'macro_f1': 0.7176878592653493, 'accuracy': 0.8842443729903537}
+gas     trial 2  lr=0.001  success  {'macro_f1': 0.7187354630392223, 'accuracy': 0.8858520900321544}
+gas     trial 3  lr=0.003  success  {'macro_f1': 0.7187354630392223, 'accuracy': 0.8858520900321544}
+gas     trial 4  lr=0.01  success  {'macro_f1': 0.717540880522182, 'accuracy': 0.8697749196141479}
+bearing trial 1  lr=0.0003  success  {'rmse': 651.6266612496216, 'mae': 539.8230265683485}
+cmapss  trial 1  lr=0.0003  success  {'rmse': 51.82746356256157, 'mae': 38.13461149778274}
+Selected gas trial 2 on Batch 2; evaluated Batches 3–10 without refitting.
+Saved results.csv and summary.json in member2-validated
