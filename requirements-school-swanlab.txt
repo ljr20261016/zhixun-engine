@@ -1,0 +1,2 @@
+-r requirements-school.txt
+swanlab==0.10.5

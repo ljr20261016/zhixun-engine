@@ -2,9 +2,24 @@
 __pycache__/
 *.pyc
 
+# 本机独立 Python 环境
+.venv/
+
+# SwanLab 本地日志
+swanlog/
+
 # 本地实验记录（以后正式记录走 SwanLab）
 records/experiments_log.jsonl
+records/experiments_log.jsonl.lock
 
 # 数据文件可能很大，先不进仓库，11月9日拿到官方数据再商量
 data/*
 !data/.gitkeep
+
+# 官方 baseline 在本地下载并解压，不上传数据、权重及压缩包
+/baseline/
+
+# 本机服务配置；团队可提交不含凭据的示例文件
+.env
+.env.*
+!.env.example

@@ -13,7 +13,7 @@
 以 Python 3.10 在仓库根目录运行。
 
 ```sh
-python -m pip install -r model_module/requirements.txt
+python -m pip install -r models/model_module/requirements.txt
 ```
 
 环境使用 NumPy 1.26.4。三个训练包自带的 CPU 实现和本模块直接使用 NumPy。团队 Harness 环境如需 PyTorch，通过平台提供的环境或以下命令安装 2.4.1 CPU 版。
@@ -22,7 +22,7 @@ python -m pip install -r model_module/requirements.txt
 python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 ```
 
-从赛事「训练起点」取得这次发给成员 2 的三个 ZIP，保留原文件名并放到同一目录。例如 `model_module/data/`。文件内已有 `public/train.jsonl`、`public/validation.jsonl`、`baselines/` 和 `checkpoint.npz`。
+从赛事「训练起点」取得这次发给成员 2 的三个 ZIP，保留原文件名并放到同一目录。例如 `models/model_module/data/`。文件内已有 `public/train.jsonl`、`public/validation.jsonl`、`baselines/` 和 `checkpoint.npz`。
 
 - `cpu-a-guide-20261110-v1.zip`
 - `cpu-b-rul-20261110-v1.zip`
@@ -33,7 +33,7 @@ python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/
 ## 一条命令验收
 
 ```sh
-python -m model_module.reproduce --package-dir model_module/data --uci-zip model_module/data/gas+sensor+array+drift+dataset.zip --output model_module/runs/verify-01
+python -m models.model_module.reproduce --package-dir models/model_module/data --uci-zip models/model_module/data/gas+sensor+array+drift+dataset.zip --output models/model_module/runs/verify-01
 ```
 
 输出使用新目录。程序校验三个 ZIP 的 SHA-256，分别调用对应包的原始训练程序重训，再用统一接口计算原始检查点和重训检查点的公开验证指标。续训从包内原始检查点起步，便于核对父检查点摘要。所有候选梯度更新都只用对应包的 `public/train.jsonl`。A 用公开验证 Batch 2 的 Macro-F1 比较四组学习率，Batch 3–10 仅作 UCI 离线历史回放。
@@ -56,10 +56,10 @@ python -m model_module.reproduce --package-dir model_module/data --uci-zip model
 import json
 from pathlib import Path
 
-from model_module import evaluate_model, load_model, predict_model, save_model, train_model
-from model_module.model_utils import configure_baseline
+from models.model_module import evaluate_model, load_model, predict_model, save_model, train_model
+from models.model_module.model_utils import configure_baseline
 
-pack = Path("model_module/runs/verify-01/packages/A")
+pack = Path("models/model_module/runs/verify-01/packages/A")
 validation = pack / "public/validation.jsonl"
 configure_baseline(pack)
 
@@ -68,7 +68,7 @@ result = train_model(
     pack / "public/train.jsonl",
     {
         "eval_data": validation,
-        "run_dir": "model_module/runs/harness-local",
+        "run_dir": "models/model_module/runs/harness-local",
         "batch": 1,
         "split": "Package public: Batch 1 train / Batch 2 validation",
         "learning_rate": 0.003,
@@ -103,3 +103,4 @@ else:
 三个包的训练报告均标记 `official_scoring_ready: false`。正式平台成绩、SDK 轮次计量和成员三的门控与 SwanLab 联调待团队验证。
 
 五个导出函数沿用任务单中的签名。任务 ID、`config` 中的字段以及结构化返回值取这里的约定，组长发来接口规范后还需对齐。代码不包含大型数据和权重，按 [检查点说明](checkpoints/README.md) 从原包校验和生成。
+
