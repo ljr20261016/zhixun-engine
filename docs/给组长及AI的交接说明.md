@@ -1,131 +1,117 @@
-# 智训引擎成员三交接说明
+# 成员三接入说明
 
-更新日期为 2026-11-11。本文供组长阅读，也可直接交给组长使用的 AI。请结合分支中的实际源码、测试与官方最新接口材料进行整合。
+更新：2026-11-15。供组长及其 AI 审阅、整合。本次仅补交两个核心模块并更新本文；README、Agent 主流程、模型实现及测试目录均不修改。
 
-## 交接背景与范围
+## 本次新增
 
-成员三负责漂移检测、证据诊断、是否值得尝试训练的建议、候选模型比较和实验记录。当前提交包含这些模块、公开数据联调与辅助模拟程序，并包含对团队主流程 agent/run_cycle.py、演示 main.py 的修复建议。
-
-原框架用当前批次训练候选后，再在相同数据上评价候选，并且将 accuracy 写死。当前实现增加独立候选验证、按任务选择指标、保护原模型状态和明确的工业模型续训回调。解决评估混用和指标方向是必要工作，回调的具体形式以及改动哪份文件属于本次实现选择。组长可以依据总体架构采纳或调整。
-
-模型训练实现仍由成员二负责。models/modeling.py 是团队原始的最近质心分类演示代码。本次没有改动 models/。正式训练需连接真实工业模型及官方检查点。
-
-## 实际实现
-
-| 文件或目录 | 实现与调用用途 |
+| 文件 | 用途 |
 | --- | --- |
-| drift/drift_tools.py | 逐特征 KS 检验、Holm 校正、最小效应量、PSI 辅助证据、数据质量统计，以及描述性诊断 |
-| drift/joint_detection.py | 可选的相关关系变化筛查，使用有限特征子集和块置换近似检验 |
-| drift/policies.py | assess_update 给出训练尝试建议，assess_candidate 比较候选与当前模型 |
-| drift/evaluation.py | 预测形状与数值检查、主指标计算、样本和设备分组隔离检查 |
-| records/experiment_recorder.py | 本地 JSONL 持久记录、时间与版本字段、写入锁，以及可选 SwanLab 后端 |
-| records/log_experiment.py | 保留 log_experiment(info) 入口，会话内路由到对应记录器 |
-| drift/baseline_adapter.py | 读取三个官方包、核对包内数据与检查点哈希、隔离同名模型模块 |
-| drift/run_baseline_demo.py | 固定公开训练/验证集上的官方检查点续训联调 |
-| drift/run_cycle_bridge.py | 将官方模型接入当前 agent 主流程，受控地检查一轮真实续训与候选比较 |
-| drift/simulate_stream.py | 早期气体辅助模拟入口，保留历史复现 |
-| drift/simulate_profiles.py | 扩展 A/B/C 辅助模拟，寿命任务按整台设备分组 |
-| drift/compare_detectors.py | 合成样本上的 KS、PSI 和增强方法校准与检查 |
-| records/audit_profiles.py | 复算保存的模拟预测、指标、门控与检查点链，并检查日志全局批次顺序 |
-| tests/ | 两个核心测试文件，共 53 项检查，涵盖默认检测、决策、记录和主流程保护 |
+| `drift/member2_bridge.py` | 适配成员二预测格式，调用真实检查点续训，比较新旧候选并记录训练、评估异常 |
+| `records/durable_selection.py` | 将获准采用的检查点复制到按摘要命名的本地缓存，持久记录授权，原子替换所选版本指针，并在重启时恢复 |
 
-诊断可指出哪些特征变化、均值方向、波动和相关关系变化。工况变化、设备磨损等物理解释仍需要额外领域证据。默认 KS 参数是开发初始值，增强方法为可选方案，当前实验没有得到所有任务统一最优的方法。
+这两个模块需要组长显式调用，尚未自动接入正式 Harness。`agent/run_cycle.py` 原有内存保护与这次的文件持久化属于不同层次；不要重复训练或把两个流程各自的决定混作一次提交。
 
-## 主流程与接口变化
+依赖成员二 `member-2-model-module` 分支的 `models/model_module/`（本次联调版本 `6f06cac`），以及本分支已有的 `drift/policies.py`、`records/experiment_recorder.py`、`records/log_experiment.py`。若只合并这三个文件到主分支，仍需先补齐这些依赖。本次没有替组长合并成员二分支。
 
-make_initial_state 保留原三个位置参数，增加以下关键词参数。
+## 一次真实续训的调用示例
 
-- profile 为 A、B 或 C，分别代表气体分类、轴承寿命、发动机寿命。这三个任务代号与公开 A 包、私有 B 包的包名含义不同。
-- initial_model、predict_fn、fit_candidate_fn 必须同时提供，才能使用自定义或官方模型后端。省略全部三项时，默认分类器用于本地气体分类演示。
-- train_ids、train_groups 声明原模型已用训练样本及每行设备分组。预训练来源需由调用者如实提供。
-- validation_data、validation_labels、validation_ids、validation_groups 提供独立候选验证集合。
-- detector 可传检测函数，默认 analyze_drift，可按实验需要改为 analyze_enhanced_drift。
+下面是官方公开固定训练/验证集的一次接口联调，会使用一个本地尝试名额；不是官方私有 B 包接收程序，也不是新数据适应效果实验。在仓库根目录执行，先自行下载并解压三个官方包到 `baseline/`。轴承必须使用 RUL 分钟版本 `cpu-b-rul-20261110-v1`。
 
-run_cycle(state, new_data, new_labels=None, ...) 增加 sample_ids、group_ids、budget 和 params 关键词参数。
+```python
+from models import model_module as model_api
+from models.model_module.model_utils import configure_baseline
+from drift.baseline_adapter import BaselineBundle
+from drift.member2_bridge import Member2Bridge
+from records.durable_selection import DurableSelection
+from records.experiment_recorder import ExperimentRecorder
 
-predict_fn(model, x) 返回一维类别编号或寿命预测。官方分类模型输出概率矩阵时，包装函数需执行 argmax(axis=1)。fit_candidate_fn(model_copy, x, y, params) 接收当前模型深拷贝，应在该模型上续训并返回候选，保留优化器与归一化状态。完整可运行示例在 drift/run_cycle_bridge.py。
+bundle = BaselineBundle("B")
+configure_baseline(bundle.path)
+bridge = Member2Bridge(model_api)
+manager = DurableSelection(
+    "data/local_records/team_B/selection", bundle.initial_checkpoint, profile="B"
+)
+parent = manager.recover()
+config = {
+    "eval_data": bundle.path / "public/validation.jsonl",
+    "run_dir": "data/local_records/team_B/attempts",
+    "learning_rate": 0.0003,
+    "epochs": 1,
+    "batch_size": 128,
+    "round_limit": 10,
+    "split": "official public device-disjoint fixed split",
+}
+with ExperimentRecorder(
+    "data/local_records/team_B/events.jsonl",
+    mode="offline", project="zhixun-engine"
+):
+    trial = bridge.run_trial(
+        "bearing", bundle.path / "public/train.jsonl", config,
+        parent["checkpoint"],
+        train_ids=bundle.train["ids"],
+        validation_ids=bundle.validation["ids"],
+        train_groups=sorted(bundle.train_groups),
+        validation_groups=sorted(bundle.validation_groups),
+    )
+    retained = manager.apply_trial(trial)
+model = model_api.load_model(retained["checkpoint"])
+```
 
-候选验证集合须与全部声明的训练来源隔离。当前 B/C 路径采取整台设备隔离，特征行指纹检查也偏保守。这是本地实现选择。若官方协议提供另一种合法的时间划分或设备评估方式，应由组长依据明确协议调整，并补上对应的隔离验证。
+A/B/C 是三个任务的代号，分别对应 `gas`、`bearing`、`cmapss`，与“公开 A 包、私有 B 包”的包名不同。A 主指标 Macro-F1 越高越好；B/C 主指标 RMSE 越低越好。`predict_values(model, data)` 返回一维类别编号或回归预测，分类类别顺序和非有限分数会检查。
 
-当前版本不接受训练与验证之间完全相同的特征行，即使 ID 不同。若不同设备确有相同读数，需要审查实际数据来源及重复行处理方案。未提供独立验证集合时，程序仍预测和检测，训练与替换建议不会被执行。
+`run_trial` 返回 `training`、`gate`、`selected_checkpoint`，正常决策另含 `record_id`。失败结果或异常不代表采用模型。`gate.decision="rollback"` 在这里表示拒绝候选、保留旧版，不代表已运行的推理服务完成回滚。
 
-返回字段的语义需核对。
+验证 ID、训练/验证样本 ID 及设备分组是调用者提供的证据，不能伪造。候选须在同一验证集合比较，且不使用验证行更新梯度；B/C 另须整台设备隔离。桥接层会检查声明的证据，不能代替对真实数据来源的审查。`historical_data` 可提供独立的历史验证文件，默认拒绝历史主指标相对退化超过 5% 的候选；不提供时，不宣称做了遗忘保护。
 
-| 字段 | 当前含义 |
-| --- | --- |
-| predictions、batch_metrics、batch_score | 当前模型在更新前对本批的预测及对应主指标 |
-| current_score | 状态中的独立候选验证集主指标，未提供验证集时为 None |
-| update_advice | 是否值得尝试训练及证据 |
-| retrain | 是否实际尝试训练 |
-| decision | keep 为保持当前模型，deploy 为采纳候选，rollback 为拒绝候选 |
-| state_applied | 当前调用成功后，内存状态已按本轮决定更新 |
+## 接入正式主流程时的约定
 
-分类主指标为 Macro-F1，寿命主指标为 RMSE。旧代码若将分数全部解释为 accuracy，需要调整。drift_score 现在是 0–1 的 KS 距离，不能沿用旧均值移动分数的阈值含义。相关关系检测证据另放在 joint_drift 中。
+1. 按官方真实协议先固定当前模型的预测，再在标签允许使用后决定是否训练。上述示例为固定公开数据联调，不能直接冒充流式评测入口。
+2. 将漂移证据、当前性能、历史实验和预算交给 Agent；候选参数由主流程提供。这次代码没有实现 Qwen 自动选参。已有 `assess_update` 可能仅凭漂移建议尝试，公开辅助回放中发现这会过早耗尽预算，不能将其描述为已经验证的最优策略。
+3. 使用 `manager.recover()` 返回的检查点作为下一次续训父版本。比较并完成决定记录后，调用 `apply_trial`，从其返回的检查点加载模型。
+4. 三个任务分别使用固定状态目录；`run_dir` 尝试账本也须持续保留。不要通过每轮或重启换新目录来重置预算。成员二账本会保留已经进入训练但中断的尝试，平台总预算仍须由组长统一控制。
+5. 状态目录置于已忽略的本地运行目录，如 `data/local_records/`。不要把检查点、状态账本、全量日志、数据或 API Key 提交 GitHub。云端记录需要单独同步并核验成功。
 
-模型切换在决定记录成功返回后发生。日志错误、训练异常或候选被拒绝时保护当前模型。记录中的 action_executed=false 表示记录时尚处于决定阶段，之后的内存更新结果由成功返回值表达。真正的生产模型文件切换、原子写入、中断恢复与平台提交需在正式 Harness 中实现。回调自行写出的候选文件不属于此内存保护范围。
+`DurableSelection` 只保存所选检查点，不保存整个 Agent 对象。重启时还须由 Harness 重建回调、漂移参考窗口、性能锚点、批次/标签状态及其他预算；本次未实现通用 Agent 状态恢复。
 
-状态中包含模型、NumPy 数组及回调。旧保存状态需迁移，正式恢复应重建回调并加载指定检查点。当前状态对象尚未提供通用 JSON 持久化与恢复协议。
+## 中断恢复的准确语义
 
-## 已做的实际验证
+- 授权记录完整落盘之前中断：不切换旧指针，缓存中可能留下尚未采用的候选。
+- 授权已落盘、指针尚未替换时中断：重启核验记录链与模型摘要后，补做已获准的版本选择，不重复训练。
+- 指针已替换后中断：重启保留获准版本。
+- 日志损坏、摘要不一致或记录链冲突：停止恢复，不擅自修复或继续训练，保留当时的指针文件供检查。
 
-1. 仓库当前保留 test_member3.py 和 test_safe_cycle.py，共 53 项核心测试，本机 Windows、Python 3.12 环境下全部通过。此前 82 项扩展检查也已运行，额外五个测试文件已在成员三本地归档。pip check 通过。
-2. main.py 的固定演示中，正常批次显示无报警、keep。变化批次报告第 1、2 列变化，尝试训练后被独立验证拒绝，显示 rollback。
-3. 官方 A/B/C 检查点分别经当前主流程完成一轮真实续训接口检查。该检查为验证接口而强制尝试，公开样本已参与原检查点训练，效果不能外推为未见数据性能。
-4. 气体官方检查点另完成一次三轮离线 SwanLab 联调，出现两次采纳、一次拒绝。检查点链和记录顺序通过 audit_run 复核。
-5. 现存 315 次三任务辅助模拟、1470 个批次通过重新复算。模拟程序有独立驱动，这个数量不能代替对正式 Harness 的完整集成验收。
-6. 本次全面检查修正了 Windows 终端图标导致 SwanLab 检查中断、PSI 总报警与明细不一致、样本不足状态覆盖，以及实验复核可能漏检跨批次乱序等问题。故意打乱批次日志时，当前复核会拒绝。
+这是协作进程遵守同一文件锁时的本地文件选择机制，不是生产推理服务的热发布，也不提供对恶意改写文件的安全保证。当前只验证 Windows 进程终止场景，断电、网络文件系统、Linux 镜像及正式平台重启协议仍待验收。
 
-历史版本报告及实验 JSON 已在成员三本地归档。本说明汇总本次验证范围，详细结果可由成员三提供，或按下方命令重新生成。
+## 已验证的事实与限制
 
-## 辅助实验的证据范围
+本机 Windows、Python 3.10.11 下，53 项原有核心测试及 21 项新增故障检查通过；后者含 5 个直接结束子进程的场景。故障注入使用既有真实气体实验作为夹具，不能当成新增模型性能实验。相关本地脚本、预测与检查点不随这次提交上传，需要时成员三可提供证据。
 
-模拟只读取官方公开训练文件，用新初始化的模型建立独立分区。A 使用类别分层随机分组。B/C 使用整台设备分组，并为控制运行成本对每台设备抽取有限行。这些分组没有声明为真实工业时间顺序。
+轴承、发动机各按预先固定的三个学习率（0.0003、0.003、0.03），每次 3 epochs 续训，从当时保留的模型继续。6 个候选的参数、Adam 状态与独立重算完全一致，同一验证集的门控结果一致；另起进程恢复后的检查点及指标一致，第四次尝试被本地三次实验预算拒绝。
 
-五个种子、三个模拟场景、七种策略共 315 次运行。所有策略采用相同初始模型、数据次序和更新预算上限，实际训练次数可能不同。当前条件下的候选验证集经过与当前模拟流相同的人工变换，这是合成实验假设。
+| 任务 | 基线 RMSE | 本轮保留 RMSE | 本轮决定 |
+| --- | ---: | ---: | --- |
+| B 轴承，分钟 | 681.1598 | 664.9511 | 采纳、拒绝、拒绝 |
+| C 发动机，循环 | 52.8686 | 51.7508 | 采纳、采纳、拒绝 |
 
-公开数据已参与开发。部分气体与发动机偏置场景的检测触发方案有收益，部分轴承场景增加训练次数且误差略高。增强方法也没有稳定超过 KS。详细实验结果保存在成员三本地，可通过本说明中的实验入口复现。
+此前轴承 1 epoch 验收达到 651.6267，比本轮多轮方案更好。本轮没有证明最优参数，也没有独立历史保护集。以上全部是反复使用固定公开验证集的开发结果，存在选择偏差，不代表私有 B 包的流式适应能力或正式成绩。
 
-## 队友复现步骤
+4 个逻辑 CPU 亲和性、单 BLAS 线程下，任务初始化至本地结束记录前：轴承约 7.41 秒、观察到进程峰值约 132.91 MiB；发动机约 51.33 秒、约 365.58 MiB。不含安装、独立复算、云端同步、Qwen 调用或任务并发；未强制 8GB 上限，不能外推为正式资源保证。
 
-在仓库根目录打开 PowerShell。
+SwanLab 个人账号 `jingshui-ycq` 的 `zhixun-engine` 项目已核验公开。以下两条均为 FINISHED，云端所选 RMSE 与本地记录一致：
+
+- [轴承三次续训](https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/rulb1115)
+- [发动机三次续训](https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/rulc1115)
+
+## 依赖与验收
+
+仓库现有 `records/requirements-member3.txt` 固定了 SciPy 1.17.1，要求 Python 3.11 及以上。队友可使用 Python 3.12 按该文件安装，并从项目根目录运行现有核心测试：
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r records/requirements-member3.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe main.py
-.\.venv\Scripts\python.exe -m records.check_swanlab
 ```
 
-真实包入口需要每位队员自行取得官方包并解压到下面的目录，各目录内应直接包含 baselines/、public/、checkpoint.npz 和 training.json。
+成员三的 Python 3.10 实测环境使用 NumPy 1.26.4、SciPy 1.15.3、SwanLab 0.10.5；不能直接按现有固定依赖在 Python 3.10 安装。若平台目标是 3.10，组长需确认后调整主依赖并完成 Linux 安装验收。本次不额外上传候选依赖文件，不改 README。
 
-```text
-baseline/cpu-a-guide-20261110-v1/
-baseline/cpu-b-rul-20261110-v1/
-baseline/cpu-c-guide-20261110-v1/
-```
-
-B 必须使用独立的轴承 RUL 包，A/C 包内残留的旧 B 分类配置不能用于当前寿命任务。装好后可运行以下命令。程序通常自动创建新的输出目录，拒绝覆盖已有实验。
-
-```powershell
-.\.venv\Scripts\python.exe -m drift.run_cycle_bridge --profiles A,B,C
-.\.venv\Scripts\python.exe -m drift.run_baseline_demo --profile all --rounds 3 --swanlab-mode offline
-.\.venv\Scripts\python.exe -m drift.compare_detectors --output data/local_records/team_detector_check
-.\.venv\Scripts\python.exe -m drift.simulate_profiles --calibration data/local_records/team_detector_check/calibration.json --output data/local_records/team_profiles
-.\.venv\Scripts\python.exe -m records.audit_profiles data/local_records/team_profiles
-```
-
-SwanLab 离线成功会生成本机日志与检查回执。正式记录还需要团队项目、账号归属、公开权限与官方记录规范的确认和实际同步。
-
-## 组长及其 AI 的后续整合任务
-
-请先阅读本文件、agent/run_cycle.py、drift/policies.py、drift/evaluation.py 与 drift/run_cycle_bridge.py，再对照实际官方接口材料设计整合。
-
-1. 对照成员二的模型训练接口，确定是否采纳当前回调设计，保持训练/验证隔离与任务指标方向正确。
-2. 按官方真实协议实现私有 B 包当前批次读取、允许使用的标签时点、结果提交、下一批确认与轮次控制。默认假数据演示不能代替协议接入。
-3. 接入比赛允许的 Qwen/PyTRiO 调用，把检测证据、历史实验、训练预算和候选结果交给 Harness。当前主流程使用规则建议。
-4. 实现模型文件实际发布、拒绝候选后的保留、进程异常恢复及可复现状态加载。
-5. 在 Linux、4 核 8GB 环境核验，完成依赖及镜像制作，按正式材料要求处理模型权重与镜像大小。
-6. 同步真实 SwanLab 记录，检查公开访问和正式记录规范，完成符合平台要求的历史读取、实际实验及依据结果决策。
-
-官方平台协议、真实生产切换、资源限制、云端公开及最终评分仍待团队验收。组长的 AI 应明确检查源码与真实输出，发现问题时修复并记录依据，不能根据本交接文档直接宣称完整参赛流程已完成。
+剩余的正式工作是：按官方 SDK/镜像运行契约接入批次和标签、接入允许的 Qwen 服务、恢复 Agent 其余状态、验证真实服务发布/回滚，并在 Linux/amd64、4核8GB环境完成平台联调。当前本地演示和这些开发结果不能替代正式端到端验收。
