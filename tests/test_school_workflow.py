@@ -114,6 +114,16 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result['selected_checkpoint'], original['selected_checkpoint'])
         self.assertEqual(len(list((self.output/'attempts/gas').glob('attempt-*'))), 3)
 
+    def test_completed_restart_does_not_open_an_empty_recorder_session(self):
+        run_workflow(self.context, self.output)
+        before=(self.output/'events.jsonl').read_bytes()
+        with patch('agent.school_workflow.ExperimentRecorder',
+                   side_effect=AssertionError('Completed run must not create a recorder or SDK session')):
+            result=run_workflow(self.context,self.output)
+        self.assertEqual(result['completed_rounds'],3)
+        self.assertEqual(len(self.context.api.calls),3)
+        self.assertEqual((self.output/'events.jsonl').read_bytes(),before)
+
     def test_candidate_budget_exhaustion_keeps_model(self):
         result = run_workflow(self.context, self.output, rounds=4, local_attempt_limit=2)
         self.assertEqual(len(self.context.api.calls), 2)

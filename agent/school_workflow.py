@@ -5,6 +5,7 @@ Completed rounds can be resumed. Incomplete rounds stop for review rather than
 silently retraining or resetting a candidate budget after a crash.
 """
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -133,9 +134,10 @@ def run_workflow(context, output, *, rounds=3, local_attempt_limit=10, mode=None
         manager = DurableSelection(output / 'selection', context.initial, profile=context.profile)
         bridge = Member2Bridge(context.api)
         baseline_metrics = context.metrics(context.initial)
-        with ExperimentRecorder(events, mode=mode, project='zhixun-engine',
-                                experiment_name='school-' + context.task,
-                                config=manifest, logdir=output / 'swanlog'):
+        recorder = (ExperimentRecorder(events, mode=mode, project='zhixun-engine',
+                    experiment_name='school-' + context.task, config=manifest,
+                    logdir=output / 'swanlog') if len(history) < rounds else nullcontext())
+        with recorder:
             if not read_records(events):
                 log_experiment({'phase': 'baseline_reference', 'identity': context.identity,
                                 'metrics': baseline_metrics, 'scope': SCOPE,
