@@ -1,0 +1,305 @@
+"""Three-task continuation and prediction for Harness SDK 1.0.2."""
+
+import hashlib
+import json
+import os
+import time
+import numpy as np
+from functools import lru_cache
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+TASKS = ("classification", "regression")
+TASKS_BY_DATASET = {
+    "A": ("cpu_a_guide_20261110_v1", "classification", "macro_f1"),
+    "B": ("cpu_b_rul_20261110_v1", "regression", "rmse"),
+    "C": ("cpu_c_guide_20261110_v1", "regression", "rmse"),
+}
+PREDICT_ARGV = ["python3", "/app/harness.py", "predict"]
+CHECKPOINT = "checkpoint.npz"
+from optimization import RECIPES, diagnostics, signature, cross_round, safety_gate, ranked_recipes
+
+
+@lru_cache(maxsize=3)
+def backend(key):
+    if key == "A":
+        from baseline.cpu_a_guide_20261110_v1.baselines import model, data, train, predict
+    elif key == "B":
+        from baseline.cpu_b_rul_20261110_v1.baselines import model, data, train, predict
+    elif key == "C":
+        from baseline.cpu_c_guide_20261110_v1.baselines import model, data, train, predict
+    else:
+        raise ValueError(f"unsupported dataset: {key}")
+    return model, data, train, predict
+
+
+def digest_hex(value):
+    if not isinstance(value, str):
+        raise ValueError("checkpoint digest must be a SHA-256 string")
+    digest = value.removeprefix("sha256:").lower()
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+        raise ValueError("checkpoint digest must contain 64 hexadecimal characters")
+    return digest
+
+
+def request(rnd, messages, token_limit=1024, **options):
+    return rnd.model(messages, max_tokens=min(token_limit, rnd.max_output_tokens), temperature=0, **options)
+
+
+def model_message(receipt):
+    try:
+        choice = receipt.response["choices"][0]
+        if choice.get("finish_reason") == "length":
+            return {}
+        message = choice["message"]
+    except (AttributeError, KeyError, IndexError, TypeError):
+        return {}
+    return message if isinstance(message, dict) else {}
+
+
+def summarize_history(history):
+    fields = ("recipe_id","parent_metric","candidate_metric","accepted","gate_reason",
+              "drift_change","tail","training_seconds","submitted")
+    return [{"round": item.get("round_index"), **{key: item.get("configuration",{}).get(key) for key in fields}}
+            for item in history[-4:] if isinstance(item.get("configuration"),dict)]
+
+
+def public_context_digest(rnd, prepared):
+    digest = hashlib.sha256()
+    digest.update(digest_hex(rnd.parent.checkpoint_sha256).encode("ascii"))
+    for partition in prepared:
+        digest.update(bytes.fromhex(digest_hex(partition["sha256"])))
+    return digest.hexdigest()
+
+
+def rejected_probes(history, context):
+    return {cfg["recipe_id"] for item in history
+            for cfg in [item.get("configuration", {})]
+            if isinstance(cfg,dict) and cfg.get("public_context")==context
+            and cfg.get("gate_passed") is False and cfg.get("recipe_id")}
+
+
+def write_recipe(path, key, choice, batch):
+    if choice=="keep":
+        path.write_text("TRAIN = False\n",encoding="utf-8")
+        return None
+    rate,multiplier,epochs,method=RECIPES[key][choice]
+    recipe={"recipe_id":choice,"learning_rate":rate,"batch_size":max(1,int(batch*multiplier)),
+            "epochs":epochs,"method":method}
+    path.write_text("TRAIN = True\n"+"".join(f"{name.upper()} = {value!r}\n" for name,value in recipe.items()),encoding="utf-8")
+    return recipe
+
+
+def parse_choice(receipt, allowed):
+    message=model_message(receipt)
+    calls=message.get("tool_calls")
+    if not isinstance(calls,list) or len(calls)!=1:
+        raise ValueError("missing/truncated response or expected exactly one tool call")
+    call=calls[0]
+    if not isinstance(call,dict) or call.get("type","function")!="function" or not isinstance(call.get("id"),str) or not call["id"].strip():
+        raise ValueError("invalid call metadata")
+    fn=call.get("function")
+    if not isinstance(fn,dict) or fn.get("name")!="write_training_recipe" or not isinstance(fn.get("arguments"),str):
+        raise ValueError("expected write_training_recipe")
+    args=json.loads(fn["arguments"])
+    if not isinstance(args,dict) or set(args)!={"choice"} or args["choice"] not in allowed:
+        raise ValueError("invalid recipe choice")
+    return args["choice"]
+
+
+def plan(rnd, current_recipe, evidence, choices, force_experiment):
+    allowed=choices+([] if force_experiment and choices else ["keep"])
+    tool={"type":"function","function":{"name":"write_training_recipe",
+        "description":"Write the chosen CPU training recipe from this round's permitted experiments.",
+        "parameters":{"type":"object","properties":{"choice":{"type":"string","enum":allowed}},
+                      "required":["choice"],"additionalProperties":False}}}
+    prompt=json.dumps(evidence,ensure_ascii=False,allow_nan=False,separators=(",",":"))
+    messages=[{"role":"system","content":"You are deciding one CPU continuation experiment. Use public evidence and history. Choose one permitted recipe via the tool. Keep is appropriate only if training is unlikely to help."},
+              {"role":"user","content":"Current recipe code: "+current_recipe+"\nEvidence: "+prompt}]
+    failures=[]
+    failure_details=[]
+    for attempt in range(3):
+        receipt=None
+        try:
+            receipt=request(rnd,messages,token_limit=1024 if attempt==0 else 2048,tools=[tool])
+            choice=parse_choice(receipt,allowed)
+            return choice, failures, failure_details, "model wrote a valid recipe"
+        except (ValueError,TypeError,KeyError,RecursionError) as error:
+            failures.append(str(error)[:180])
+            finish_reason=None
+            try:
+                reason=receipt.response["choices"][0].get("finish_reason")
+                if isinstance(reason,str):
+                    finish_reason=reason[:80]
+            except (AttributeError, KeyError, IndexError, TypeError):
+                pass
+            failure_details.append({"attempt":attempt+1,"error_type":type(error).__name__,
+                                    "finish_reason":finish_reason,"message":str(error)[:180]})
+            # Fresh, concise retry; malformed assistant tool calls never enter history.
+            messages=[{"role":"user","content":"Write exactly one valid tool call with choice from "+str(allowed)+
+                       ". Preferred choices are in priority order. Evidence: "+prompt}]
+    choice=choices[0] if choices else "keep"
+    return choice,failures,failure_details,"bounded fallback to highest ranked untried recipe"
+
+
+def public_evidence(model, data_api, train_api, rnd, metric, history):
+    from drift.drift_tools import analyze_drift, DriftConfig
+    train_data=data_api.read_dataset(rnd.data.train_path,model.meta["task"],model.meta["classes"],model.meta["paths"])
+    validation=data_api.read_dataset(rnd.data.validation_path,model.meta["task"],model.meta["classes"],model.meta["paths"])
+    prediction=model.predict(validation["x"])
+    parent_metrics=train_api.metrics(model,validation,prediction)
+    diag=diagnostics(rnd.dataset_key,model,validation,prediction)
+    def sampled_rows(partition):
+        x=partition["x"]
+        return x[np.linspace(0,len(x)-1,min(512,len(x)),dtype=int)]
+    drift=analyze_drift(sampled_rows(train_data),sampled_rows(validation),config=DriftConfig(max_samples=512))
+    top=sorted(drift["feature_details"],key=lambda row: -(row.get("ks") or 0))[:3]
+    drift_summary={name:drift[name] for name in ("status","drift_score","changed_fraction")}
+    drift_summary["top_features"]=[{name:row.get(name) for name in ("column","ks","psi")} for row in top]
+    drift_summary["seconds"]=drift["elapsed_seconds"]
+    train_signature=signature(model,train_data["x"])
+    valid_signature=signature(model,validation["x"])
+    prior=history[-1].get("configuration",{}) if history else {}
+    change={"train":cross_round(train_signature,prior.get("train_signature")),
+            "validation":cross_round(valid_signature,prior.get("validation_signature"))}
+    evidence={"dataset":rnd.dataset_key,"round":rnd.round_index,"metric":metric,
+              "parent":parent_metrics,"diagnosis":diag,
+              "current_train_vs_validation":drift_summary,"cross_round":change,
+              "recent":summarize_history(history)}
+    return (train_data,validation),parent_metrics,diag,evidence,train_signature,valid_signature
+
+
+def train(rnd):
+    started=time.monotonic()
+    key=rnd.dataset_key
+    _,task,metric=TASKS_BY_DATASET[key]
+    if rnd.task.get("task")!=task:
+        raise ValueError("round task does not match the baseline")
+    model_api,data_api,train_api,_=backend(key)
+    if CHECKPOINT not in rnd.parent.descriptor["checkpoint_paths"]:
+        raise ValueError("checkpoint.npz is not declared in the parent artifact")
+    parent=rnd.parent.path(CHECKPOINT)
+    parent_digest=digest_hex(rnd.parent.checkpoint_sha256)
+    if digest_hex(model_api.checkpoint_digest(parent))!=parent_digest:
+        raise ValueError("parent checkpoint does not match the round digest")
+    model=model_api.Model.load(parent)
+    seed=model.meta["seed"]
+    history=rnd.history()
+    prepared,baseline,parent_diag,evidence,train_sig,val_sig=public_evidence(model,data_api,train_api,rnd,metric,history)
+    context=public_context_digest(rnd,prepared)
+    rejected=rejected_probes(history,context)
+    prior=history[-1].get("configuration",{}) if history else {}
+    original_batch=prior.get("original_batch",model.meta["batch_size"])
+    current=baseline[metric]
+    previous=[r.get("configuration",{}).get("parent_metric") for r in history]
+    previous=[x for x in previous if type(x) in (int,float)]
+    severe=False
+    if previous:
+        best=max(previous) if key=="A" else min(previous)
+        severe=(best-current>.03) if key=="A" else (current>best*1.05)
+    cross=evidence["cross_round"]["validation"]
+    severe=severe or bool(cross and cross["p90"]>.3)
+    tail=baseline.get("log_tail")
+    tail_spike=tail is not None and prior.get("tail") is not None and tail>prior["tail"]+.4
+    ranked=ranked_recipes(key,rnd.round_index,severe,tail_spike,history)
+    choices=[name for name in ranked if name not in rejected]
+    # Limit expensive remote evaluations on unchanged contexts. Preserve at least
+    # three genuine measured candidates where viable. Severe degradation reopens
+    # exploration of fresh configurations.
+    submitted_count=sum(bool(r.get("configuration",{}).get("submitted")) for r in history)
+    same_failures=sum(1 for r in history if r.get("configuration",{}).get("public_context")==context
+                      and r.get("configuration",{}).get("gate_passed") is False)
+    if same_failures>=3 and submitted_count>=3 and not severe and not tail_spike:
+        choices=[]
+    force=bool(choices and (submitted_count<3 or severe or tail_spike))
+    evidence["recommended"]=choices
+    evidence["recipes"]={name:RECIPES[key][name] for name in choices}
+    evidence["severe_change"]=severe
+    evidence["tail_spike"]=tail_spike
+    evidence["identical_rejected"]=sorted(rejected)
+    # The distribution fingerprints are persisted for the next round, not supplied to the model.
+    configuration={"parent_metric":current,"parent_metrics":baseline,"parent_diagnosis":parent_diag,
+        "original_batch":original_batch,"tail":tail,"public_context":context,
+        "drift":evidence["current_train_vs_validation"],"drift_change":evidence["cross_round"],
+        "train_signature":train_sig,"validation_signature":val_sig,
+        "severe_change":severe,"tail_spike":tail_spike,"submitted":False,
+        "evidence_seconds":time.monotonic()-started}
+    with TemporaryDirectory(prefix="continuation-",dir=os.environ.get("CONTEST_WORK","/workspace")) as tmp:
+        work=Path(tmp)
+        recipe=work/"training_recipe.py"
+        write_recipe(recipe,key,"keep",original_batch)
+        plan_start=time.monotonic()
+        choice,failures,failure_details,plan_reason=plan(rnd,recipe.read_text(),evidence,choices,force)
+        configuration.update(planning_errors=failures,planning_failure_details=failure_details,planning_seconds=time.monotonic()-plan_start,recipe_id=choice)
+        params=write_recipe(recipe,key,choice,original_batch)
+        if params is None:
+            configuration.update(epochs=0,accepted=False,round_seconds=time.monotonic()-started)
+            rnd.finish(selected_artifact_id=rnd.parent.artifact_id,
+                hypothesis="Preserve continuity when no worthwhile bounded experiment remains.",
+                change_summary="Retained parent; no CPU continuation.",reason=plan_reason,
+                configuration=configuration,seed=seed)
+            return
+        configuration.update(params)
+        method=params["method"]
+        hypothesis=f"{key} {choice}: test {method} continuation against parent on this round's public validation."
+        candidate=work/"candidate"
+        options={}
+        if key=="B":
+            provenance={"status":"draft","method":"Uses the minute-valued RUL labels supplied in this round's public training projection."}
+            path=work/"label_provenance.json"
+            path.write_text(json.dumps(provenance),encoding="utf-8")
+            options["label_provenance"]=path
+            configuration["label_provenance"]=provenance
+        report=train_api.train_run(key,rnd.data.train_path,rnd.data.validation_path,candidate,
+            resume=parent,batch_size=params["batch_size"],epochs=params["epochs"],learning_rate=params["learning_rate"],
+            stage_id=f"{key}-round-{rnd.round_index}",prepared=prepared,parent_metrics=baseline,method=method,**options)
+        if digest_hex(report["parent_checkpoint_sha256"])!=parent_digest:
+            raise ValueError("training report references a different parent")
+        (candidate/recipe.name).write_bytes(recipe.read_bytes())
+        after=report["validation_after"]
+        child_diag=report["validation_diagnostics"]
+        passed,gate_reason=safety_gate(key,baseline,after,parent_diag,child_diag,method)
+        relative_gain = (after[metric]-current if key=="A" else current-after[metric])/max(abs(current),1e-9)
+        configuration.update(relative_gain=relative_gain,candidate_metric=after[metric],candidate_metrics=after,candidate_diagnosis=child_diag,
+                             gate_passed=passed,gate_reason=gate_reason,training_seconds=report["training_seconds"])
+        change=f"Continued parent using {choice}, {method}, {params['epochs']} CPU epoch(s)."
+        submitted=None
+        if passed or submitted_count<3:
+            measurement_start=time.monotonic()
+            configuration["submitted"]=True
+            submitted=rnd.submit_candidate(candidate,hypothesis=hypothesis,change_summary=change,
+                configuration=configuration,seed=seed,checkpoint_paths=[CHECKPOINT],
+                code_paths=[recipe.name],predict_argv=PREDICT_ARGV)
+            configuration["measurement_seconds"]=time.monotonic()-measurement_start
+        comparison={"recipe":choice,"parent":baseline,"candidate":after,"gate":gate_reason,
+                    "platform":submitted.get("summary") if submitted else None}
+        decision_start=time.monotonic()
+        advice=request(rnd,[{"role":"user","content":"Review actual experiment results. Reply exactly accept or keep. Respect the primary and group/tail gate. "+json.dumps(comparison,allow_nan=False,separators=(",",":"))}]).text.strip().lower()
+        if passed and submitted and advice not in ("accept","keep"):
+            advice=request(rnd,[{"role":"user","content":"Give exactly accept or keep for this measured candidate: "+json.dumps(comparison,allow_nan=False,separators=(",",":"))}],token_limit=512).text.strip().lower()
+        configuration["decision_seconds"]=time.monotonic()-decision_start
+        accepted=bool(submitted and passed and advice=="accept")
+        configuration.update(accepted=accepted,selection_advice=advice if advice in ("accept","keep") else "invalid",
+                             round_seconds=time.monotonic()-started)
+        reason=f"{plan_reason}; {gate_reason}. Model advice: {configuration['selection_advice']}. {metric}: {current:.8f} to {after[metric]:.8f}."
+        rnd.finish(selected_artifact_id=submitted["artifact_id"] if accepted else rnd.parent.artifact_id,
+            hypothesis=hypothesis,change_summary=change,reason=reason,configuration=configuration,seed=seed)
+
+
+@lru_cache(maxsize=1)
+def load_model(path, key):
+    model = backend(key)[0].Model.load(path)
+    if model.meta.get("profile") != key:
+        raise ValueError("selected checkpoint has a different profile")
+    return model
+
+
+def predict(sample, model_dir):
+    key = sample.dataset_key or os.environ.get("CONTEST_DATASET_KEY")
+    if key is None and sample.task == "classification":
+        key = "A"
+    if key not in TASKS_BY_DATASET or sample.task != TASKS_BY_DATASET[key][1]:
+        raise ValueError("prediction request lacks a matching dataset and task")
+    path = Path(os.environ.get("CONTEST_ARTIFACT_PATH") or model_dir / CHECKPOINT)
+    return backend(key)[3].predict(load_model(path, key), sample.inputs)

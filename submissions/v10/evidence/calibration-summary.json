@@ -1,0 +1,790 @@
+[
+  {
+    "case": "a_balanced",
+    "first_metrics": {
+      "accuracy": 0.8834405144694534,
+      "macro_f1": 0.7171644944743796
+    },
+    "first_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6929824561403509,
+          "recall": 0.9634146341463414
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9520865533230294,
+          "recall": 0.9221556886227545
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 0.9950248756218906,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9962264150943396,
+          "recall": 0.9924812030075187
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.6666666666666666,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          108
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          26
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          5
+        ]
+      ],
+      "stress_min_f1": 0.5695758211995835,
+      "stress_mean_f1": 0.6915088684340027
+    },
+    "first_accepted": false,
+    "selected_metrics": {
+      "accuracy": 0.8858520900321544,
+      "macro_f1": 0.726501242395404
+    },
+    "selected_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6948775055679287,
+          "recall": 0.9512195121951219
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9526717557251908,
+          "recall": 0.9341317365269461
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 1.0,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9971724787935909,
+          "recall": 0.9943609022556391
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.7142857142857143,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          107
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          22
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          8
+        ]
+      ],
+      "stress_min_f1": 0.7247434813427307,
+      "stress_mean_f1": 0.7276782511458402
+    },
+    "training_seconds": 0.207037060000002,
+    "decision": "reject proposed change"
+  },
+  {
+    "case": "a_focus",
+    "first_metrics": {
+      "accuracy": 0.8754019292604501,
+      "macro_f1": 0.7298862386131443
+    },
+    "first_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6798245614035088,
+          "recall": 0.9451219512195121
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9428129829984544,
+          "recall": 0.9131736526946108
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 0.9950248756218906,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9924242424242424,
+          "recall": 0.9849624060150376
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.7692307692307693,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          108
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          29
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          8
+        ]
+      ],
+      "stress_min_f1": 0.5127568172142417,
+      "stress_mean_f1": 0.6862122418591442
+    },
+    "first_accepted": false,
+    "selected_metrics": {
+      "accuracy": 0.8858520900321544,
+      "macro_f1": 0.726501242395404
+    },
+    "selected_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6948775055679287,
+          "recall": 0.9512195121951219
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9526717557251908,
+          "recall": 0.9341317365269461
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 1.0,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9971724787935909,
+          "recall": 0.9943609022556391
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.7142857142857143,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          107
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          22
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          8
+        ]
+      ],
+      "stress_min_f1": 0.7247434813427307,
+      "stress_mean_f1": 0.7276782511458402
+    },
+    "training_seconds": 0.19967997700000062,
+    "decision": "reject proposed change"
+  },
+  {
+    "case": "a_head",
+    "first_metrics": {
+      "accuracy": 0.8794212218649518,
+      "macro_f1": 0.714352199471889
+    },
+    "first_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6840958605664488,
+          "recall": 0.9573170731707317
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9440993788819876,
+          "recall": 0.9101796407185628
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 0.9950248756218906,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9962264150943396,
+          "recall": 0.9924812030075187
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.6666666666666666,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          108
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          30
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          6
+        ]
+      ],
+      "stress_min_f1": 0.5693680729799068,
+      "stress_mean_f1": 0.6853674089774898
+    },
+    "first_accepted": false,
+    "selected_metrics": {
+      "accuracy": 0.8858520900321544,
+      "macro_f1": 0.726501242395404
+    },
+    "selected_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.6948775055679287,
+          "recall": 0.9512195121951219
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9526717557251908,
+          "recall": 0.9341317365269461
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 1.0,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9971724787935909,
+          "recall": 0.9943609022556391
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.7142857142857143,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          107
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          22
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          8
+        ]
+      ],
+      "stress_min_f1": 0.7247434813427307,
+      "stress_mean_f1": 0.7276782511458402
+    },
+    "training_seconds": 0.2356905470000008,
+    "decision": "reject proposed change"
+  },
+  {
+    "case": "a-cap",
+    "first_metrics": {
+      "accuracy": 0.8882636655948553,
+      "macro_f1": 0.7201241101922151
+    },
+    "first_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.7024608501118568,
+          "recall": 0.9573170731707317
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9603658536585366,
+          "recall": 0.9431137724550899
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 0.9950248756218906,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9962264150943396,
+          "recall": 0.9924812030075187
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.6666666666666666,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          107
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          19
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          6
+        ]
+      ],
+      "stress_min_f1": 0.6907404233295965,
+      "stress_mean_f1": 0.7210637853917251
+    },
+    "first_accepted": true,
+    "selected_metrics": {
+      "accuracy": 0.8906752411575563,
+      "macro_f1": 0.7300569276235489
+    },
+    "selected_diagnosis": {
+      "classes": {
+        "Ethanol": {
+          "n": 164,
+          "f1": 0.7069351230425056,
+          "recall": 0.9634146341463414
+        },
+        "Ethylene": {
+          "n": 334,
+          "f1": 0.9619482496194824,
+          "recall": 0.9461077844311377
+        },
+        "Ammonia": {
+          "n": 100,
+          "f1": 1.0,
+          "recall": 1.0
+        },
+        "Acetaldehyde": {
+          "n": 109,
+          "f1": 0.0,
+          "recall": 0.0
+        },
+        "Acetone": {
+          "n": 532,
+          "f1": 0.9971724787935909,
+          "recall": 0.9943609022556391
+        },
+        "Toluene": {
+          "n": 5,
+          "f1": 0.7142857142857143,
+          "recall": 1.0
+        }
+      },
+      "confusions": [
+        [
+          "Acetaldehyde",
+          "Ethanol",
+          107
+        ],
+        [
+          "Ethylene",
+          "Ethanol",
+          18
+        ],
+        [
+          "Ethanol",
+          "Ethylene",
+          6
+        ]
+      ],
+      "stress_min_f1": 0.7181856451224972,
+      "stress_mean_f1": 0.727900573626599
+    },
+    "training_seconds": 0.11987784999999729,
+    "stress_1": {
+      "mean": 0.04714135465799013,
+      "worst": 0.008535202282057097,
+      "final": {
+        "accuracy": 0.8786173633440515,
+        "macro_f1": 0.722189263518639
+      },
+      "maximum_tail": 0,
+      "maximum_worst_group": 0
+    },
+    "stress_2": {
+      "mean": 0.0826837927965445,
+      "worst": 0.008535202282057097,
+      "final": {
+        "accuracy": 0.8520900321543409,
+        "macro_f1": 0.6373402788456717
+      },
+      "maximum_tail": 0,
+      "maximum_worst_group": 0
+    },
+    "decision": "reject proposed change"
+  },
+  {
+    "case": "c-002",
+    "first_metrics": {
+      "log_tail": 11.978839446939837,
+      "mae": 37.9652777828503,
+      "rmse": 51.67439206746367
+    },
+    "first_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 31.883977788987053
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 46.25951098838309
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.25713975438304
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 79.3827632294328
+        }
+      ],
+      "group_mean_rmse": 48.1958479402965,
+      "worst_group_rmse": 79.3827632294328,
+      "signed_error": 1.313189675674265,
+      "p99_absolute": 171.8037583389878,
+      "overestimate_fraction": 0.5713046119137489
+    },
+    "first_accepted": true,
+    "selected_metrics": {
+      "log_tail": 11.882874470523863,
+      "mae": 37.710405162706316,
+      "rmse": 51.422254240031265
+    },
+    "selected_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 31.45292334205086
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 46.14517435851391
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.40650540169109
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 78.89905954236646
+        }
+      ],
+      "group_mean_rmse": 47.97591566115558,
+      "worst_group_rmse": 78.89905954236646,
+      "signed_error": 1.4462945946273913,
+      "p99_absolute": 170.9240940344403,
+      "overestimate_fraction": 0.5731702026118269
+    },
+    "training_seconds": 1.8374033329999993,
+    "stress_1": {
+      "mean": 0.026861328052012266,
+      "worst": 0.022587719711072783,
+      "final": {
+        "log_tail": 12.327427062926356,
+        "mae": 37.564211050009106,
+        "rmse": 53.313314069882274
+      },
+      "maximum_tail": 12.327427062926356,
+      "maximum_worst_group": 87.59360352316081
+    },
+    "stress_2": {
+      "mean": 0.025598023706106456,
+      "worst": 0.02253748554336598,
+      "final": {
+        "log_tail": 11.076931639417337,
+        "mae": 38.31883555614279,
+        "rmse": 49.74440990602549
+      },
+      "maximum_tail": 12.327427062926356,
+      "maximum_worst_group": 87.59360352316081
+    },
+    "decision": "retain v9 original"
+  },
+  {
+    "case": "c-005",
+    "first_metrics": {
+      "log_tail": 11.978839446939837,
+      "mae": 37.9652777828503,
+      "rmse": 51.67439206746367
+    },
+    "first_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 31.883977788987053
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 46.25951098838309
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.25713975438304
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 79.3827632294328
+        }
+      ],
+      "group_mean_rmse": 48.1958479402965,
+      "worst_group_rmse": 79.3827632294328,
+      "signed_error": 1.313189675674265,
+      "p99_absolute": 171.8037583389878,
+      "overestimate_fraction": 0.5713046119137489
+    },
+    "first_accepted": true,
+    "selected_metrics": {
+      "log_tail": 11.904163434225307,
+      "mae": 37.45293379307844,
+      "rmse": 51.322661156928
+    },
+    "selected_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 30.724247006597157
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 45.73907833602492
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.57608494140748
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 79.08920637826154
+        }
+      ],
+      "group_mean_rmse": 47.78215416557277,
+      "worst_group_rmse": 79.08920637826154,
+      "signed_error": 1.1164521845647184,
+      "p99_absolute": 171.37818612117357,
+      "overestimate_fraction": 0.571912013536379
+    },
+    "training_seconds": 2.2644844979999874,
+    "stress_1": {
+      "mean": 0.026861328052012266,
+      "worst": 0.022587719711072783,
+      "final": {
+        "log_tail": 12.327427062926356,
+        "mae": 37.564211050009106,
+        "rmse": 53.313314069882274
+      },
+      "maximum_tail": 12.327427062926356,
+      "maximum_worst_group": 87.59360352316081
+    },
+    "stress_2": {
+      "mean": 0.02770485530023005,
+      "worst": 0.022587719711072783,
+      "final": {
+        "log_tail": 10.922897335250413,
+        "mae": 37.732477641075526,
+        "rmse": 49.347578450939665
+      },
+      "maximum_tail": 12.348055014888413,
+      "maximum_worst_group": 87.77465278528406
+    },
+    "decision": "reject proposed change"
+  },
+  {
+    "case": "c-010",
+    "first_metrics": {
+      "log_tail": 11.978839446939837,
+      "mae": 37.9652777828503,
+      "rmse": 51.67439206746367
+    },
+    "first_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 31.883977788987053
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 46.25951098838309
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.25713975438304
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 79.3827632294328
+        }
+      ],
+      "group_mean_rmse": 48.1958479402965,
+      "worst_group_rmse": 79.3827632294328,
+      "signed_error": 1.313189675674265,
+      "p99_absolute": 171.8037583389878,
+      "overestimate_fraction": 0.5713046119137489
+    },
+    "first_accepted": true,
+    "selected_metrics": {
+      "log_tail": 11.904163434225307,
+      "mae": 37.45293379307844,
+      "rmse": 51.322661156928
+    },
+    "selected_diagnosis": {
+      "groups": [
+        {
+          "group": "0",
+          "n": 5830,
+          "rmse": 30.724247006597157
+        },
+        {
+          "group": "1",
+          "n": 5724,
+          "rmse": 45.73907833602492
+        },
+        {
+          "group": "2",
+          "n": 5746,
+          "rmse": 35.57608494140748
+        },
+        {
+          "group": "3",
+          "n": 5749,
+          "rmse": 79.08920637826154
+        }
+      ],
+      "group_mean_rmse": 47.78215416557277,
+      "worst_group_rmse": 79.08920637826154,
+      "signed_error": 1.1164521845647184,
+      "p99_absolute": 171.37818612117357,
+      "overestimate_fraction": 0.571912013536379
+    },
+    "training_seconds": 2.4849657209999965,
+    "stress_1": {
+      "mean": 0.026861328052012266,
+      "worst": 0.022587719711072783,
+      "final": {
+        "log_tail": 12.327427062926356,
+        "mae": 37.564211050009106,
+        "rmse": 53.313314069882274
+      },
+      "maximum_tail": 12.327427062926356,
+      "maximum_worst_group": 87.59360352316081
+    },
+    "stress_2": {
+      "mean": 0.02770485530023005,
+      "worst": 0.022587719711072783,
+      "final": {
+        "log_tail": 10.922897335250413,
+        "mae": 37.732477641075526,
+        "rmse": 49.347578450939665
+      },
+      "maximum_tail": 12.348055014888413,
+      "maximum_worst_group": 87.77465278528406
+    },
+    "decision": "reject proposed change"
+  }
+]

@@ -1,0 +1,11 @@
+round,recipe,parent_rmse,candidate_rmse,selected_rmse,accepted,submitted,planning_failures,gate_reason
+1,b_balanced,681.1598326043113,643.8295462609714,643.8295462609714,True,True,0,public primary and group/tail gates passed
+2,b_gentle,643.8295462609714,643.729648109824,643.729648109824,True,True,0,public primary and group/tail gates passed
+3,b_gentle,643.729648109824,643.6205868259102,643.6205868259102,True,True,1,public primary and group/tail gates passed
+4,b_gentle,643.6205868259102,643.5021461281801,643.5021461281801,True,True,3,public primary and group/tail gates passed
+5,b_gentle,643.5021461281801,643.3793710232347,643.3793710232347,True,True,3,public primary and group/tail gates passed
+6,b_gentle,643.3793710232347,643.2464420381889,643.2464420381889,True,True,3,public primary and group/tail gates passed
+7,b_gentle,643.2464420381889,643.2570818907927,643.2464420381889,False,False,1,primary metric did not improve
+8,b_balanced,643.2464420381889,666.5247816658722,643.2464420381889,False,False,3,primary metric did not improve
+9,b_head,643.2464420381889,638.2016449152242,638.2016449152242,True,True,3,public primary and group/tail gates passed
+10,b_head,638.2016449152242,647.2864353095729,638.2016449152242,False,False,3,primary metric did not improve

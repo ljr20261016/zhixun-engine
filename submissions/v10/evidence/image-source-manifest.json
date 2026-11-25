@@ -1,0 +1,36 @@
+{
+  "image_sha256": "e1d26f3a2f374cdf84358af65798095fbfb2d4d29479f4e941e48f07d4365a71",
+  "changed_app_files": [
+    "contest_submission.py"
+  ],
+  "image_app_files": {
+    "app/adaptive_training.py": "5283c0f70466310218860cf1cba0ac0316ee35667d2750a863c303ad54160ab6",
+    "app/baseline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_a_guide_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/configs/A.json": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/data.py": "609095659fe163412e9e19ee7bf64e2da3386cd4638b5e634ed8d15403e2acb9",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/model.py": "668a5c2b6aed4631df56a08fd4ab1767debb337e74cd23b8b3d6c3376568352c",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/train.py": "3ddd8fc86fba17eda6aca560ffdd3a2b17f9978976c7a38a9c2b03744b4cd354",
+    "app/baseline/cpu_b_rul_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/configs/B.json": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/data.py": "609095659fe163412e9e19ee7bf64e2da3386cd4638b5e634ed8d15403e2acb9",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/model.py": "668a5c2b6aed4631df56a08fd4ab1767debb337e74cd23b8b3d6c3376568352c",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/train.py": "7d84299e5fa7f36219d9ba6454c18cb0861acb6814435888651cd51b315953d5",
+    "app/baseline/cpu_c_guide_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/configs/C.json": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/data.py": "609095659fe163412e9e19ee7bf64e2da3386cd4638b5e634ed8d15403e2acb9",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/model.py": "a7975a6b70e62b14a0188a784e5e416dce48004456c15e118ff6bc6d81af1916",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/train.py": "71e5dfcdcc32668230230ac8f7ac75ec4db512e58094ee921c95128aa0934570",
+    "app/contest_submission.py": "15b7c1b6ad20d0464b02620634a55d2bf963d3d702b672d15c9145da4a0d519e",
+    "app/drift/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/drift/drift_tools.py": "8f70c641cdeda505a86e9e2ec99744ce80e347a765d906ea246461358042f9ad",
+    "app/harness.py": "6ef17e7dfd73558daf8464f7be8b1e963ccf103c76638c623911ec5c334c93f5",
+    "app/optimization.py": "6b52db5283b2c3240389b58431e884c3639c43cb9bada008937832c78eff9b5c"
+  }
+}
