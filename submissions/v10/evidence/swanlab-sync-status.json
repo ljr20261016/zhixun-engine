@@ -1,0 +1,109 @@
+{
+  "project": "jingshui-ycq/zhixun-engine",
+  "status": "all_five_uploaded",
+  "runs": [
+    {
+      "run_directory": "run-20261125_221935-uy95nluo",
+      "config_fields": [
+        "dataset",
+        "gate_reasons",
+        "image_sha256",
+        "kind",
+        "metric",
+        "model_response",
+        "planning_errors",
+        "platform_score",
+        "provenance",
+        "recipe_sequence",
+        "rounds"
+      ],
+      "log_size": 10862,
+      "name": "v10-offline-replay-A",
+      "url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/plk2bbxw",
+      "uploaded_records": 135,
+      "status": "upload_complete"
+    },
+    {
+      "run_directory": "run-20261125_221937-zttys8jc",
+      "config_fields": [
+        "dataset",
+        "gate_reasons",
+        "image_sha256",
+        "kind",
+        "metric",
+        "model_response",
+        "planning_errors",
+        "platform_score",
+        "provenance",
+        "recipe_sequence",
+        "rounds"
+      ],
+      "log_size": 10030,
+      "name": "v10-offline-replay-B",
+      "url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/lkmvgdl3",
+      "uploaded_records": 125,
+      "status": "upload_complete"
+    },
+    {
+      "run_directory": "run-20261125_221939-ccb8myfg",
+      "config_fields": [
+        "dataset",
+        "gate_reasons",
+        "image_sha256",
+        "kind",
+        "metric",
+        "model_response",
+        "planning_errors",
+        "platform_score",
+        "provenance",
+        "recipe_sequence",
+        "rounds"
+      ],
+      "log_size": 11132,
+      "name": "v10-offline-replay-C",
+      "url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/iw3dmsqq",
+      "uploaded_records": 139,
+      "status": "upload_complete"
+    },
+    {
+      "run_directory": "run-20261125_221940-6wpfw679",
+      "config_fields": [
+        "candidate",
+        "image_sha256",
+        "kind",
+        "model_response",
+        "platform_score",
+        "provenance",
+        "reference",
+        "rounds",
+        "scenario"
+      ],
+      "log_size": 23067,
+      "name": "v10-offline-stress-1",
+      "url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/0jxiehmj",
+      "uploaded_records": 279,
+      "status": "upload_complete"
+    },
+    {
+      "run_directory": "run-20261125_221942-erqy4p8m",
+      "config_fields": [
+        "candidate",
+        "image_sha256",
+        "kind",
+        "model_response",
+        "platform_score",
+        "provenance",
+        "reference",
+        "rounds",
+        "scenario"
+      ],
+      "log_size": 23012,
+      "name": "v10-offline-stress-2",
+      "url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/iadmgvvx",
+      "uploaded_records": 279,
+      "status": "upload_complete"
+    }
+  ],
+  "project_url": "https://swanlab.cn/@jingshui-ycq/zhixun-engine",
+  "evidence": "SwanLab CLI successful completion; five run URLs and uploaded record counts"
+}

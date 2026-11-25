@@ -13,7 +13,7 @@
 - evidence/image-source-manifest.json：镜像 SHA-256 和应用文件摘要。
 - tests/：实际 CLI 回放脚本，新增不同 finish_reason 的注入验证；FORCE_A_FIRST 仅在测试宿主中使用。
 - calibration-variants/：仅用于实验，未进入最终镜像。
-- export_swanlab.py、swanlog-complete/：五个离线实验的导出记录（SwanLab 0.10.5）。向团队原项目同步结果请看 evidence/swanlab-sync-status.json。
+- export_swanlab.py、swanlog-complete/：五个离线实验的导出记录（SwanLab 0.10.5）。五组已成功同步到 https://swanlab.cn/@jingshui-ycq/zhixun-engine ，逐条回执链接见 evidence/swanlab-sync-status.json。
 - 技术报告 8 页、77 秒字幕演示（1080p 放大版，无配音）。
 
 ## 验收结果
@@ -35,4 +35,4 @@ A 的三个救援首轮乙醛 F1 都为 0，最终保留原排名。限额后固
 分别换 B、C。可设置 REPLAY_RESULTS=/results 并挂载可写结果目录输出证据。A 首轮强制实验可在测试命令追加 -e FORCE_A_FIRST=a_balanced/a_focus/a_head（一次填写一个）；回放尾部或增强限额只在独立测试容器只读挂载 calibration-variants 下对应 optimization.py，千万不要组装入最终镜像。
 运行变化场景时设置 BASELINE_ROOT 和 RESULT_DIR，再用 NumPy、SciPy 环境运行 python experiments/stress.py 1 或 2；VARIANT_DIR 可指向隔离实验目录，STRESS_TASK 可限制指定任务。
 
-正式提交不消耗试运行。Muse 复审后，由队长选择对应镜像和材料并启动最后一次正式评测。仓库权限仍不改变。未经正式评测结果，不估算具体分数。
+正式提交不消耗试运行。Muse 复审后，由队长选择对应镜像和材料并启动最后一次正式评测。源码已归档 https://github.com/ljr20261016/zhixun-engine/tree/main/submissions/v10 ，仓库权限仍不改变。未经正式评测结果，不估算具体分数。
