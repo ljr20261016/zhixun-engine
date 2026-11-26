@@ -1,0 +1,4 @@
+# Minimal local integration runtime, tested with Python 3.12.7.
+# Python 3.10/Linux and official-package training still require verification.
+numpy==1.26.4
+scipy==1.13.1
