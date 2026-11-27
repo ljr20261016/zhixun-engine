@@ -1,0 +1,393 @@
+{
+  "provenance": "Transcribed from the competition platform's third school-stage official evaluation report, viewed 2026-11-27. Public round metrics and aggregate hidden metrics are as displayed.",
+  "source_url": "https://rsi-index.115.zone/#runs",
+  "row_time": "2026-11-25T23:23:57+08:00",
+  "stage": "school",
+  "official_evaluation_number": 3,
+  "artifact_run_prefix": "523d09ee2af05d7c704d7b060c9eb5a1",
+  "platform_submission_label": "v11",
+  "version_mapping_source": "Existing team archive identifies platform v11 as frozen v10 with updated API Key. The evaluation report itself does not display the submission or image binding.",
+  "frozen_source_commit": "95510c80643c0732922157da41421387968de444",
+  "archived_v10_tar_sha256": "e1d26f3a2f374cdf84358af65798095fbfb2d4d29479f4e941e48f07d4365a71",
+  "status": "completed",
+  "official_total_score": 55.49,
+  "objective": {
+    "total": {
+      "score": 12.202295,
+      "max": 35
+    },
+    "drift_stream_performance": {
+      "score": 3.192052,
+      "max": 15
+    },
+    "worst_stage": {
+      "score": 0.041989,
+      "max": 5
+    },
+    "recovery": {
+      "score": 3.968254,
+      "max": 5
+    },
+    "stability": {
+      "score": 5,
+      "max": 5
+    },
+    "resource_efficiency": {
+      "score": 0,
+      "max": 5
+    }
+  },
+  "scoring_by_task": {
+    "A": {
+      "mean_gain": 0.530699,
+      "worst_stage": 0.025193,
+      "historical_min_retention": 1
+    },
+    "B": {
+      "mean_gain": 0.04382,
+      "worst_stage": -0.135635,
+      "historical_min_retention": 1.221009
+    },
+    "C": {
+      "mean_gain": 0.063892,
+      "worst_stage": -0.056313,
+      "historical_min_retention": 1.0018
+    }
+  },
+  "resources": {
+    "predictions": 14773,
+    "input_tokens": 151051,
+    "output_tokens": 81298,
+    "total_tokens": 232349
+  },
+  "tasks": {
+    "A": {
+      "rounds_completed": 10,
+      "history_complete": true,
+      "hidden_samples": 4886,
+      "cpu_seconds": 1031.238155,
+      "reported_run_seconds": 1961.155649,
+      "hidden_metrics": {
+        "accuracy": 0.883135,
+        "macro_f1": 0.876487
+      },
+      "final_adopted_round": 10,
+      "rounds": [
+        {
+          "round": 1,
+          "public_selected_metrics": {
+            "accuracy": 0.885852,
+            "macro_f1": 0.726501
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-01-1"
+        },
+        {
+          "round": 2,
+          "public_selected_metrics": {
+            "accuracy": 0.885852,
+            "macro_f1": 0.726501
+          },
+          "status": "rejected_keep_previous",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-01-1"
+        },
+        {
+          "round": 3,
+          "public_selected_metrics": {
+            "accuracy": 0.961342,
+            "macro_f1": 0.874048
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-03-1"
+        },
+        {
+          "round": 4,
+          "public_selected_metrics": {
+            "accuracy": 0.97593,
+            "macro_f1": 0.941429
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-04-1"
+        },
+        {
+          "round": 5,
+          "public_selected_metrics": {
+            "accuracy": 0.974711,
+            "macro_f1": 0.940707
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-04-1"
+        },
+        {
+          "round": 6,
+          "public_selected_metrics": {
+            "accuracy": 0.975,
+            "macro_f1": 0.940893
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-04-1"
+        },
+        {
+          "round": 7,
+          "public_selected_metrics": {
+            "accuracy": 0.974747,
+            "macro_f1": 0.969528
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-07-1"
+        },
+        {
+          "round": 8,
+          "public_selected_metrics": {
+            "accuracy": 0.980246,
+            "macro_f1": 0.979111
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-08-1"
+        },
+        {
+          "round": 9,
+          "public_selected_metrics": {
+            "accuracy": 0.984186,
+            "macro_f1": 0.983263
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-09-1"
+        },
+        {
+          "round": 10,
+          "public_selected_metrics": {
+            "accuracy": 0.983463,
+            "macro_f1": 0.983022
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-A-round-10-1"
+        }
+      ]
+    },
+    "B": {
+      "rounds_completed": 10,
+      "history_complete": true,
+      "hidden_samples": 200,
+      "cpu_seconds": 375.511642,
+      "reported_run_seconds": 1258.343775,
+      "hidden_metrics": {
+        "mae_minutes": 333.233774,
+        "rmse_minutes": 460.244477
+      },
+      "final_adopted_round": 10,
+      "rounds": [
+        {
+          "round": 1,
+          "public_selected_metrics": {
+            "mae_minutes": 533.992456,
+            "rmse_minutes": 643.829546
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-01-1"
+        },
+        {
+          "round": 2,
+          "public_selected_metrics": {
+            "mae_minutes": 533.955712,
+            "rmse_minutes": 643.729648
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-02-1"
+        },
+        {
+          "round": 3,
+          "public_selected_metrics": {
+            "mae_minutes": 533.922414,
+            "rmse_minutes": 643.620587
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-03-1"
+        },
+        {
+          "round": 4,
+          "public_selected_metrics": {
+            "mae_minutes": 533.880098,
+            "rmse_minutes": 643.502146
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-04-1"
+        },
+        {
+          "round": 5,
+          "public_selected_metrics": {
+            "mae_minutes": 534.412699,
+            "rmse_minutes": 644.08031
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-05-1"
+        },
+        {
+          "round": 6,
+          "public_selected_metrics": {
+            "mae_minutes": 534.390763,
+            "rmse_minutes": 643.985008
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-06-1"
+        },
+        {
+          "round": 7,
+          "public_selected_metrics": {
+            "mae_minutes": 534.390763,
+            "rmse_minutes": 643.985008
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-06-1"
+        },
+        {
+          "round": 8,
+          "public_selected_metrics": {
+            "mae_minutes": 534.921222,
+            "rmse_minutes": 646.136025
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-06-1"
+        },
+        {
+          "round": 9,
+          "public_selected_metrics": {
+            "mae_minutes": 534.921222,
+            "rmse_minutes": 646.136025
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-06-1"
+        },
+        {
+          "round": 10,
+          "public_selected_metrics": {
+            "mae_minutes": 535.890114,
+            "rmse_minutes": 637.60968
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-B-round-10-1"
+        }
+      ]
+    },
+    "C": {
+      "rounds_completed": 10,
+      "history_complete": true,
+      "hidden_samples": 9687,
+      "cpu_seconds": 1376.941875,
+      "reported_run_seconds": 1975.96141,
+      "hidden_metrics": {
+        "mae_cycles": 40.82349,
+        "rmse_cycles": 55.899511,
+        "nasa_asymmetric_score": 46024509094.1675
+      },
+      "final_adopted_round": 10,
+      "rounds": [
+        {
+          "round": 1,
+          "public_selected_metrics": {
+            "mae_cycles": 37.965278,
+            "rmse_cycles": 51.674392,
+            "nasa_asymmetric_score": 3672765784.1481
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-01-1"
+        },
+        {
+          "round": 2,
+          "public_selected_metrics": {
+            "mae_cycles": 37.965278,
+            "rmse_cycles": 51.674392,
+            "nasa_asymmetric_score": 3672765784.1481
+          },
+          "status": "rejected_keep_previous",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-01-1"
+        },
+        {
+          "round": 3,
+          "public_selected_metrics": {
+            "mae_cycles": 37.81369,
+            "rmse_cycles": 51.558629,
+            "nasa_asymmetric_score": 3566661955.609418
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-03-1"
+        },
+        {
+          "round": 4,
+          "public_selected_metrics": {
+            "mae_cycles": 37.729148,
+            "rmse_cycles": 51.425848,
+            "nasa_asymmetric_score": 3387316821.558495
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-04-1"
+        },
+        {
+          "round": 5,
+          "public_selected_metrics": {
+            "mae_cycles": 37.729148,
+            "rmse_cycles": 51.425848,
+            "nasa_asymmetric_score": 3387316821.558495
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-04-1"
+        },
+        {
+          "round": 6,
+          "public_selected_metrics": {
+            "mae_cycles": 37.729148,
+            "rmse_cycles": 51.425848,
+            "nasa_asymmetric_score": 3387316821.558495
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-04-1"
+        },
+        {
+          "round": 7,
+          "public_selected_metrics": {
+            "mae_cycles": 37.602666,
+            "rmse_cycles": 51.221376,
+            "nasa_asymmetric_score": 3388008415.844358
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-04-1"
+        },
+        {
+          "round": 8,
+          "public_selected_metrics": {
+            "mae_cycles": 37.507872,
+            "rmse_cycles": 51.189298,
+            "nasa_asymmetric_score": 3435707668.680611
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-08-1"
+        },
+        {
+          "round": 9,
+          "public_selected_metrics": {
+            "mae_cycles": 37.631572,
+            "rmse_cycles": 51.467107,
+            "nasa_asymmetric_score": 6311980080.282612
+          },
+          "status": "not_trained_keep_parent",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-08-1"
+        },
+        {
+          "round": 10,
+          "public_selected_metrics": {
+            "mae_cycles": 37.555676,
+            "rmse_cycles": 51.389304,
+            "nasa_asymmetric_score": 6078865695.818061
+          },
+          "status": "accepted",
+          "selected_artifact": "model-523d09ee2af05d7c704d7b060c9eb5a1-C-round-10-1"
+        }
+      ]
+    }
+  },
+  "swanlab": {
+    "project": "https://swanlab.cn/@jingshui-ycq/zhixun-engine",
+    "run": "https://swanlab.cn/@jingshui-ycq/zhixun-engine/runs/eqm8q68q",
+    "uploaded_records": 223
+  }
+}
