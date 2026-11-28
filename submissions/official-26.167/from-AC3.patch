@@ -1,0 +1,151 @@
+--- a/app/contest_submission.py
++++ b/app/contest_submission.py
+@@ -404,7 +404,8 @@
+         if key == "A":
+             trained = model_api.Model.load(candidate / CHECKPOINT)
+             head = trained.meta.get("ac_head")
+-            configuration["gas_prediction_head"] = ("relative_ridge" if head and "ridge" in head else
++            configuration["gas_prediction_head"] = ("paired_gas_heads" if head and "gas_pair" in head else
++                                                     "relative_ridge" if head and "ridge" in head else
+                                                      "class_distribution" if head else "mlp")
+             configuration["gas_parameter_count"] = trained.meta["parameter_count"]
+         method=params["method"]
+--- a/app/ac_heads.py
++++ b/app/ac_heads.py
+@@ -1,4 +1,5 @@
+ """Small NumPy prediction heads learned from the current public training projection."""
++import re
+ import numpy as np
+ 
+ 
+@@ -16,7 +17,14 @@
+     return np.round(x[:,21]).astype(int)
+ 
+ 
+-def fit_engine(x,y, width=.55, count=80):
++def fit_engine(x,y, width=.55, count=80, ids=None):
++    risk=.12
++    engine_groups=None
++    if ids is not None and len(np.unique(regime(x))) <= 16:
++        matches=[re.fullmatch(r"(fd\d+_train_u\d+)_c\d+",sample,re.I) for sample in ids]
++        if matches and all(matches):
++            engine_groups=np.array([match.group(1).lower() for match in matches])
++            width,count,risk=.55,96,.04
+     codes=regime(x)
+     blocks={}
+     for code in np.unique(codes):
+@@ -27,17 +35,31 @@
+         scale=np.maximum(xx.std(0),.0001)*np.sqrt(21)
+         omega=np.random.default_rng(846).normal(size=(21,count))/width
+         u=design(np.clip((xx-center)/scale,-7,7),omega)
+-        beta=solve(u,yy,np.ones(len(u)),.001)
++        weights=np.ones(len(u))
++        if engine_groups is not None:
++            _,i,n=np.unique(engine_groups[rows],return_inverse=True,return_counts=True)
++            weights=n[i].astype(float)**(-.5)
++        beta=solve(u,yy,weights,.001)
+         for _ in range(3):
+             err=u@beta-yy
+             severity=np.maximum(err/10,-err/13)
+-            weights=1+.12*np.exp(np.minimum(severity,13)/3)
+-            beta=.5*beta+.5*solve(u,yy,weights,.001)
++            risk_weights=1+risk*np.exp(np.minimum(severity,13)/3)
++            beta=.5*beta+.5*solve(u,yy,weights*risk_weights,.001)
+         blocks[str(code)]={k:v.tolist() for k,v in [('center',center),('scale',scale),('omega',omega),('coef',beta)]}
+     return blocks
+ 
+ 
++def fit_engine_pair(x,y,ids):
++    primary=fit_engine(x,y)
++    weighted=fit_engine(x,y,ids=ids)
++    if len(primary)>16 or not all(len(block["coef"])>len(primary[code]["coef"]) for code,block in weighted.items()):
++        return primary
++    return {"unweighted":primary,"per_engine":weighted}
++
++
+ def engine_predict(x,blocks,parent):
++    if "per_engine" in blocks:
++        return .5*engine_predict(x,blocks["unweighted"],parent)+.5*engine_predict(x,blocks["per_engine"],parent)
+     result=parent.copy()
+     groups=regime(x)
+     for code in np.unique(groups):
+@@ -59,7 +81,7 @@
+     return sum(count_params(v) if isinstance(v,dict) else np.size(v) for v in state.values())
+ 
+ 
+-def attach_head(model, train, validation, metrics):
++def attach_head(model, train, validation, metrics, selection_guard=None):
+     key = model.meta['profile']
+     if key == 'A' and len(np.unique(train['y'])) != len(model.meta['classes']):
+         return
+@@ -80,19 +102,29 @@
+     from gas_relative_ridge import fit as fit_relative
+     state = ({k:v.tolist() for k,v in fit_response(train['x'],train['y'],
+                 np.maximum(np.median(abs(train['x']),axis=0),1e-6),model.scale,.3,16).items()} if key=='A'
+-             else fit_engine(train['x'],train['y']))
++             else fit_engine_pair(train['x'],train['y'],train['ids']))
+     model.ac_head = unpack(state)
+     after = metrics(model, validation)
+     if key == "A" and len(train["y"]) >= 550:
+         from optimization import diagnostics, safety_gate
+         original = diagnostics("A",model,validation,model.predict(validation["x"]))
+-        candidate = {"ridge":fit_relative(train["x"], train["y"])}
++        ridge=fit_relative(train["x"],train["y"])
++        distribution=state
++        candidate = {"ridge":ridge}
+         model.ac_head = unpack(candidate)
+         new = metrics(model,validation)
+         check = diagnostics("A",model,validation,model.predict(validation["x"]))
+         gate, _ = safety_gate("A",after,new,original,check,"augment")
+         if gate:
+             state, after = candidate, new
++            original=check
++        fused={"gas_pair":{"ridge":ridge,"density":distribution}}
++        model.ac_head=unpack(fused)
++        joined=metrics(model,validation)
++        fused_diag=diagnostics("A",model,validation,model.predict(validation["x"]))
++        paired,_=safety_gate("A",after,joined,original,fused_diag,"augment")
++        if paired and joined["macro_f1"]-after["macro_f1"]>=.015 and (selection_guard is None or selection_guard(joined,fused_diag)):
++            state, after = fused, joined
+     improves = (after['macro_f1'] > before['macro_f1'] if key=='A' else
+                 after['rmse'] < before['rmse'] and after['log_tail'] <= before['log_tail']+.02)
+     if improves:
+--- a/app/baseline/cpu_a_guide_20261110_v1/baselines/model.py
++++ b/app/baseline/cpu_a_guide_20261110_v1/baselines/model.py
+@@ -172,6 +172,11 @@
+             result = np.exp(logits)
+             base = result / result.sum(axis=1, keepdims=True)
+             if self.ac_head is not None:
++                if "gas_pair" in self.ac_head:
++                    pair=self.ac_head["gas_pair"]
++                    ridge=relative_predict(x,pair["ridge"],self.ridge_freq)
++                    density=gas_predict(x,pair["density"])
++                    return .25*base + .45*ridge + .30*density
+                 if "ridge" in self.ac_head:
+                     return .25*base + .75*relative_predict(x,self.ac_head["ridge"],self.ridge_freq)
+                 weight = .3 if self.ac_head["relative"] else .75
+--- a/app/baseline/cpu_a_guide_20261110_v1/baselines/train.py
++++ b/app/baseline/cpu_a_guide_20261110_v1/baselines/train.py
+@@ -93,14 +93,20 @@
+     validation_before = parent_metrics if parent_metrics is not None else metrics(model, validation)
+     started = time.monotonic()
+     records = []
+-    from optimization import training_options, training_arrays, diagnostics
++    from optimization import training_options, training_arrays, diagnostics, safety_gate
++    selection_guard=None
++    if len(train["y"]) >= 550:
++        parent_diagnosis=diagnostics("A",model,validation,model.predict(validation["x"]))
++        def selection_guard(metrics_after, diagnosis_after):
++            allowed,_=safety_gate("A",validation_before,metrics_after,parent_diagnosis,diagnosis_after,method)
++            return allowed
+     effective_train = training_arrays(config["profile"], method, model, train)
+     options = training_options(config["profile"], method, model, effective_train)
+     for index in range(count):
+         loss = model.fit(effective_train["x"], effective_train["y"], 1, **options)[0]
+         if index == count-1:
+             from ac_heads import attach_head
+-            attach_head(model, train, validation, metrics)
++            attach_head(model, train, validation, metrics, selection_guard)
+         prediction = model.predict(validation["x"])
+         records.append({"epoch": model.meta["epochs"], "step": model.meta["steps"], "loss": loss,
+                         "validation": metrics(model, validation, prediction)})

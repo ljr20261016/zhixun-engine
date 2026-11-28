@@ -1,0 +1,337 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "seconds": 8.603002099998776,
+      "recipe": "c_fast",
+      "accepted": true,
+      "metrics": {
+        "log_tail": 11.394281807246363,
+        "mae": 35.064211642658385,
+        "rmse": 47.99251664509076
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 12.439783167946235,
+        "mae": 38.89982982666354,
+        "rmse": 52.86857256611151
+      },
+      "candidate_metrics": {
+        "log_tail": 11.394281807246363,
+        "mae": 35.064211642658385,
+        "rmse": 47.99251664509076
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.09222976305863567,
+      "previous_phase_gain": null,
+      "view": "validation.jsonl"
+    },
+    {
+      "round": 2,
+      "seconds": 4.25630270000147,
+      "recipe": "c_mixed",
+      "accepted": false,
+      "metrics": {
+        "log_tail": 11.394281807246363,
+        "mae": 35.064211642658385,
+        "rmse": 47.99251664509076
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.394281807246363,
+        "mae": 35.064211642658385,
+        "rmse": 47.99251664509076
+      },
+      "candidate_metrics": {
+        "log_tail": 11.417879179718982,
+        "mae": 35.08963373029369,
+        "rmse": 48.00568499262899
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.09222976305863567,
+      "previous_phase_gain": null,
+      "view": "validation.jsonl"
+    },
+    {
+      "round": 3,
+      "seconds": 4.335577200001353,
+      "recipe": "c_fast",
+      "accepted": true,
+      "metrics": {
+        "log_tail": 11.40532027488009,
+        "mae": 35.055659965283695,
+        "rmse": 47.98915452790385
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.394281807246363,
+        "mae": 35.064211642658385,
+        "rmse": 47.99251664509076
+      },
+      "candidate_metrics": {
+        "log_tail": 11.40532027488009,
+        "mae": 35.055659965283695,
+        "rmse": 47.98915452790385
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.09229335692969594,
+      "previous_phase_gain": null,
+      "view": "validation.jsonl"
+    },
+    {
+      "round": 4,
+      "seconds": 4.160806099998808,
+      "recipe": "c_tail",
+      "accepted": false,
+      "metrics": {
+        "log_tail": 11.954652408588053,
+        "mae": 32.02261188388237,
+        "rmse": 43.23459138326399
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.954652408588053,
+        "mae": 32.02261188388237,
+        "rmse": 43.23459138326399
+      },
+      "candidate_metrics": {
+        "log_tail": 12.086237551458197,
+        "mae": 32.12715080823666,
+        "rmse": 43.36863866800273
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.131984087689901,
+      "previous_phase_gain": null,
+      "view": "engine-1.jsonl"
+    },
+    {
+      "round": 5,
+      "seconds": 4.119424100001197,
+      "recipe": "c_fast",
+      "accepted": true,
+      "metrics": {
+        "log_tail": 11.97166222650733,
+        "mae": 32.00472751432914,
+        "rmse": 43.222221140086006
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.954652408588053,
+        "mae": 32.02261188388237,
+        "rmse": 43.23459138326399
+      },
+      "candidate_metrics": {
+        "log_tail": 11.97166222650733,
+        "mae": 32.00472751432914,
+        "rmse": 43.222221140086006
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.13223244363762926,
+      "previous_phase_gain": 0.00010449838529897514,
+      "view": "engine-1.jsonl"
+    },
+    {
+      "round": 6,
+      "seconds": 3.8594101999988197,
+      "recipe": "c_standard",
+      "accepted": false,
+      "metrics": {
+        "log_tail": 11.97166222650733,
+        "mae": 32.00472751432914,
+        "rmse": 43.222221140086006
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.97166222650733,
+        "mae": 32.00472751432914,
+        "rmse": 43.222221140086006
+      },
+      "candidate_metrics": {
+        "log_tail": 11.998620618182674,
+        "mae": 32.01257145398863,
+        "rmse": 43.23732929428728
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.13223244363762926,
+      "previous_phase_gain": null,
+      "view": "engine-1.jsonl"
+    },
+    {
+      "round": 7,
+      "seconds": 4.978604900001301,
+      "recipe": "c_fast",
+      "accepted": false,
+      "metrics": {
+        "log_tail": 11.409613992550623,
+        "mae": 35.05517265892562,
+        "rmse": 47.98413973874382
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.409613992550623,
+        "mae": 35.05517265892562,
+        "rmse": 47.98413973874382
+      },
+      "candidate_metrics": {
+        "log_tail": 11.42296272786217,
+        "mae": 35.04701886750202,
+        "rmse": 47.985178199686004
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.09238821080822195,
+      "previous_phase_gain": null,
+      "view": "validation.jsonl"
+    },
+    {
+      "round": 8,
+      "seconds": 4.731303999999,
+      "recipe": "c_standard",
+      "accepted": false,
+      "metrics": {
+        "log_tail": 11.409613992550623,
+        "mae": 35.05517265892562,
+        "rmse": 47.98413973874382
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.409613992550623,
+        "mae": 35.05517265892562,
+        "rmse": 47.98413973874382
+      },
+      "candidate_metrics": {
+        "log_tail": 11.42507464275216,
+        "mae": 35.047874489488535,
+        "rmse": 47.986222455908276
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.09238821080822195,
+      "previous_phase_gain": null,
+      "view": "validation.jsonl"
+    },
+    {
+      "round": 9,
+      "seconds": 5.044750299999578,
+      "recipe": "c_fast",
+      "accepted": true,
+      "metrics": {
+        "log_tail": 11.033814261761572,
+        "mae": 36.311546540169914,
+        "rmse": 49.827225565219514
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.033684239800932,
+        "mae": 36.322444914096046,
+        "rmse": 49.8288045794064
+      },
+      "candidate_metrics": {
+        "log_tail": 11.033814261761572,
+        "mae": 36.311546540169914,
+        "rmse": 49.827225565219514
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.07879118346114178,
+      "previous_phase_gain": -2.1641753876123394e-05,
+      "view": "engine-2.jsonl"
+    },
+    {
+      "round": 10,
+      "seconds": 4.761481899999126,
+      "recipe": "c_mixed",
+      "accepted": true,
+      "metrics": {
+        "log_tail": 11.022806563785396,
+        "mae": 36.32370301775878,
+        "rmse": 49.82548002431528
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "log_tail": 11.033814261761572,
+        "mae": 36.311546540169914,
+        "rmse": 49.827225565219514
+      },
+      "candidate_metrics": {
+        "log_tail": 11.022806563785396,
+        "mae": 36.32370301775878,
+        "rmse": 49.82548002431528
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": null,
+      "gain_over_static": 0.07882345512893718,
+      "previous_phase_gain": -0.00029520076423683714,
+      "view": "engine-2.jsonl"
+    }
+  ],
+  "extra": {
+    "FD001": {
+      "rmse": 33.55366756144422,
+      "mae": 25.283279454235082,
+      "nasa": 32963.67288595059
+    },
+    "FD002": {
+      "rmse": 35.390136985492724,
+      "mae": 26.91106204850789,
+      "nasa": 81841.02761531432
+    },
+    "FD003": {
+      "rmse": 51.77057599619659,
+      "mae": 39.57232345576684,
+      "nasa": 1734561.3323082314
+    },
+    "FD004": {
+      "rmse": 45.37534231316535,
+      "mae": 34.914705538538755,
+      "nasa": 884844.6280566836
+    },
+    "pooled": {
+      "rmse": 41.46545227583906,
+      "mae": 31.279168790836415,
+      "nasa": 2734210.6608661804
+    }
+  },
+  "sdk_prediction": {
+    "outputs": {
+      "value": 168.22708349687872
+    }
+  },
+  "head_present": true
+}

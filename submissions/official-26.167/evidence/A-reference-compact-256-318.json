@@ -1,0 +1,291 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "seconds": 1.7894791999997324,
+      "recipe": "a_augment",
+      "accepted": true,
+      "metrics": {
+        "accuracy": 0.9027331189710611,
+        "macro_f1": 0.7683970509716037
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.8786173633440515,
+        "macro_f1": 0.7140297220788709
+      },
+      "candidate_metrics": {
+        "accuracy": 0.9027331189710611,
+        "macro_f1": 0.7683970509716037
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "class_distribution"
+    },
+    {
+      "round": 2,
+      "seconds": 0.6360875000000306,
+      "recipe": "a_fast",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.9027331189710611,
+        "macro_f1": 0.7683970509716037
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.9027331189710611,
+        "macro_f1": 0.7683970509716037
+      },
+      "candidate_metrics": {
+        "accuracy": 0.9027331189710611,
+        "macro_f1": 0.7683970509716037
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "class_distribution"
+    },
+    {
+      "round": 3,
+      "seconds": 2.1405690999999933,
+      "recipe": "a_augment",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.8158890290037831,
+        "macro_f1": 0.7185121711502096
+      },
+      "reason": "experimental gas loss not robustly better",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.8158890290037831,
+        "macro_f1": 0.7185121711502096
+      },
+      "candidate_metrics": {
+        "accuracy": 0.8165195460277428,
+        "macro_f1": 0.7189489000341881
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "class_distribution"
+    },
+    {
+      "round": 4,
+      "seconds": 1.6412061000000904,
+      "recipe": "a_balanced",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.8158890290037831,
+        "macro_f1": 0.7185121711502096
+      },
+      "reason": "experimental gas loss not robustly better",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.8158890290037831,
+        "macro_f1": 0.7185121711502096
+      },
+      "candidate_metrics": {
+        "accuracy": 0.8165195460277428,
+        "macro_f1": 0.7192417921489012
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "class_distribution"
+    },
+    {
+      "round": 5,
+      "seconds": 1.6775510999996186,
+      "recipe": "a_augment",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.6521739130434783,
+        "macro_f1": 0.6488040208379192
+      },
+      "reason": "supported class Ethylene loses more than .08 F1",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.6521739130434783,
+        "macro_f1": 0.6488040208379192
+      },
+      "candidate_metrics": {
+        "accuracy": 0.84472049689441,
+        "macro_f1": 0.8580725366026123
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "relative_ridge"
+    },
+    {
+      "round": 6,
+      "seconds": 1.063615000000027,
+      "recipe": "a_balanced",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.6521739130434783,
+        "macro_f1": 0.6488040208379192
+      },
+      "reason": "supported class Ethylene loses more than .08 F1",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.6521739130434783,
+        "macro_f1": 0.6488040208379192
+      },
+      "candidate_metrics": {
+        "accuracy": 0.8385093167701864,
+        "macro_f1": 0.8532781577116552
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "relative_ridge"
+    },
+    {
+      "round": 7,
+      "seconds": 1.6310401000000638,
+      "recipe": "a_augment",
+      "accepted": true,
+      "metrics": {
+        "accuracy": 0.9796954314720813,
+        "macro_f1": 0.9788274170607003
+      },
+      "reason": "public primary and group/tail gates passed",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.7411167512690355,
+        "macro_f1": 0.6831813146479813
+      },
+      "candidate_metrics": {
+        "accuracy": 0.9796954314720813,
+        "macro_f1": 0.9788274170607003
+      },
+      "submitted": 1,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "mlp"
+    },
+    {
+      "round": 8,
+      "seconds": 1.088772600000084,
+      "recipe": "a_fast",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.9796954314720813,
+        "macro_f1": 0.9788274170607003
+      },
+      "reason": "primary metric did not improve",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.9796954314720813,
+        "macro_f1": 0.9788274170607003
+      },
+      "candidate_metrics": {
+        "accuracy": 0.9796954314720813,
+        "macro_f1": 0.9788274170607003
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "mlp"
+    },
+    {
+      "round": 9,
+      "seconds": 3.192584800000077,
+      "recipe": "a_augment",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.7343478260869565,
+        "macro_f1": 0.6383395325496775
+      },
+      "reason": "experimental gas loss not robustly better",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.7343478260869565,
+        "macro_f1": 0.6383395325496775
+      },
+      "candidate_metrics": {
+        "accuracy": 0.7452173913043478,
+        "macro_f1": 0.6391471690915093
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "class_distribution"
+    },
+    {
+      "round": 10,
+      "seconds": 2.201253199999883,
+      "recipe": "a_balanced",
+      "accepted": false,
+      "metrics": {
+        "accuracy": 0.7343478260869565,
+        "macro_f1": 0.6383395325496775
+      },
+      "reason": "experimental gas loss not robustly better",
+      "calls": 2,
+      "parent_metrics": {
+        "accuracy": 0.7343478260869565,
+        "macro_f1": 0.6383395325496775
+      },
+      "candidate_metrics": {
+        "accuracy": 0.7443478260869565,
+        "macro_f1": 0.6416950542610435
+      },
+      "submitted": 0,
+      "screen": [],
+      "planning_failures": 0,
+      "prediction_head": "mlp"
+    }
+  ],
+  "extra": {
+    "7": {
+      "f1": 0.6579463113808985,
+      "acc": 0.7218378079158594
+    },
+    "8": {
+      "f1": 0.4483259403624018,
+      "acc": 0.5340136054421769
+    },
+    "9": {
+      "f1": 0.5184224662112025,
+      "acc": 0.6063829787234043
+    },
+    "10": {
+      "f1": 0.4827078619371598,
+      "acc": 0.48388888888888887
+    }
+  },
+  "sdk_prediction": {
+    "outputs": [
+      {
+        "label": "Ethanol",
+        "score": 0.9279784090976734
+      },
+      {
+        "label": "Ethylene",
+        "score": 0.011832571824344553
+      },
+      {
+        "label": "Ammonia",
+        "score": 0.010538238602311293
+      },
+      {
+        "label": "Acetaldehyde",
+        "score": 0.018150972533053294
+      },
+      {
+        "label": "Acetone",
+        "score": 0.00037708621978687723
+      },
+      {
+        "label": "Toluene",
+        "score": 0.03112272172283078
+      }
+    ]
+  },
+  "head_present": false
+}

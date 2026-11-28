@@ -1,0 +1,149 @@
+{
+  "base_file": "共同电子对-Harness-v10最终候选-linux-amd64.tar",
+  "base_sha256": "e1d26f3a2f374cdf84358af65798095fbfb2d4d29479f4e941e48f07d4365a71",
+  "image_file": "AC候选4-跨漂移-linux-amd64.tar",
+  "image_sha256": "90c18e2be32a81b88c96f4b57cbf58c387bfbb445a2310f139e39eb9e88ec67d",
+  "size_bytes": 112619520,
+  "image_tag": "zhixun-harness:enterprise-drift-4",
+  "entries": [
+    {
+      "name": "blobs/sha256/dd051e1b8c92ff101fa3071ab97ea4924885942f15644e01c3dc095764e863e3"
+    },
+    {
+      "name": "blobs/sha256/a47be7bff94f52aefb243d8b245b01c74976150bb88de60875c5eb7ac964f91e"
+    },
+    {
+      "name": "blobs/sha256/8691b22c22a3e005c632ab6bc07b085b98dae9cc02d1d84de175849f997439c7"
+    },
+    {
+      "name": "blobs/sha256/88d15687540999237909e04714b1393c610db9dc2e13d82acd6356fa9bf8f092"
+    },
+    {
+      "name": "blobs/sha256/05de860e8b045b4571349df4f5d14314eb4b76164ac89cd1cbe8fdf0b8a5fcfa"
+    },
+    {
+      "name": "blobs/sha256/b9fdd2d3ec999c612316f519c4267eecb676b32b52cd3dd213fbdbe9ad032640"
+    },
+    {
+      "name": "blobs/sha256/40a36624de40341bae171555c4e92cf4e933e7d8ba3f93862412c70be4d67cb2"
+    },
+    {
+      "name": "blobs/sha256/97d9ad641b2fd379690fe4cecab5c8113f43e88cce35e9d94f18f63688cedb92"
+    },
+    {
+      "name": "blobs/sha256/7b1cd50da1510fd99a01eed4100c4c93d7a6ddd7dae35265858c317a39daddf2",
+      "extra": "7b1cd50da1510fd99a01eed4100c4c93d7a6ddd7dae35265858c317a39daddf2",
+      "sha256": "7b1cd50da1510fd99a01eed4100c4c93d7a6ddd7dae35265858c317a39daddf2",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/c03b4b87c6e2b39f5914d1af0712a9a943caccce03bf01e14ac253bbb1cbcafc",
+      "extra": "c03b4b87c6e2b39f5914d1af0712a9a943caccce03bf01e14ac253bbb1cbcafc",
+      "sha256": "c03b4b87c6e2b39f5914d1af0712a9a943caccce03bf01e14ac253bbb1cbcafc",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/95d4b83dd7190a94feb096a6ee38890728f4f005a485c1a43f70572c1d4aab45",
+      "extra": "95d4b83dd7190a94feb096a6ee38890728f4f005a485c1a43f70572c1d4aab45",
+      "sha256": "95d4b83dd7190a94feb096a6ee38890728f4f005a485c1a43f70572c1d4aab45",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/562c04f064d466297f093f5c96f9057fb005ae50d25ab13cadb297ebbe4cbdc1",
+      "extra": "562c04f064d466297f093f5c96f9057fb005ae50d25ab13cadb297ebbe4cbdc1",
+      "sha256": "562c04f064d466297f093f5c96f9057fb005ae50d25ab13cadb297ebbe4cbdc1",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/2c34a62d68c2dd57bee7cbb4f6688ca0c338fc031da799d1cfc5818aa97aa73c",
+      "extra": "2c34a62d68c2dd57bee7cbb4f6688ca0c338fc031da799d1cfc5818aa97aa73c",
+      "sha256": "2c34a62d68c2dd57bee7cbb4f6688ca0c338fc031da799d1cfc5818aa97aa73c",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/c68a7e2dc4ccb9e577b02ea5eb6a8d024e90910f1ed0426fa40dda975a06f15e",
+      "extra": "c68a7e2dc4ccb9e577b02ea5eb6a8d024e90910f1ed0426fa40dda975a06f15e",
+      "sha256": "c68a7e2dc4ccb9e577b02ea5eb6a8d024e90910f1ed0426fa40dda975a06f15e",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/16219b3a70d97f60cfd78e257d55ff8afee41fc82d1ce4596376fe42a65a8a0c",
+      "extra": "16219b3a70d97f60cfd78e257d55ff8afee41fc82d1ce4596376fe42a65a8a0c",
+      "sha256": "16219b3a70d97f60cfd78e257d55ff8afee41fc82d1ce4596376fe42a65a8a0c",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/f15747b8b77815ae1436eff606ea3b9c75502c253da66a5a29e2c57a3951fbdf",
+      "extra": "f15747b8b77815ae1436eff606ea3b9c75502c253da66a5a29e2c57a3951fbdf",
+      "sha256": "f15747b8b77815ae1436eff606ea3b9c75502c253da66a5a29e2c57a3951fbdf",
+      "mode": 420
+    },
+    {
+      "name": "blobs/sha256/853df801e61e42479e48bdda4460d4a2a7ab865866b163150b1acf39689b4874",
+      "extra": "853df801e61e42479e48bdda4460d4a2a7ab865866b163150b1acf39689b4874",
+      "sha256": "853df801e61e42479e48bdda4460d4a2a7ab865866b163150b1acf39689b4874",
+      "mode": 420
+    },
+    {
+      "name": "manifest.json",
+      "extra": "manifest.json",
+      "sha256": "e4ff4c0cb22ecafdbe8d5c4ea3557f1eecee8733f504d1785d09cecbc3d77773",
+      "mode": 420
+    },
+    {
+      "name": "index.json",
+      "extra": "index.json",
+      "sha256": "c602bf7e85770e52e0c503c2a2dd340ff330ff5bdca071ca0b811d51f810b55a",
+      "mode": 420
+    },
+    {
+      "name": "oci-layout",
+      "extra": "oci-layout",
+      "sha256": "18f0797eab35a4597c1e9624aa4f15fd91f6254e5538c1e0d193b2a95dd4acc6",
+      "mode": 420
+    }
+  ],
+  "included_source_sha256": {
+    "sdk/contest_harness/__init__.py": "eb610b6a10989bb099b5d8ff17f6fa21fbe0ec74d1755fdd49c8334b7b69d390",
+    "sdk/contest_harness/__main__.py": "f7823547b47bbcd01220fb07ed71a2f0555e5ad5f5f3862cf2fbd149e3002f3a",
+    "sdk/contest_harness/cli.py": "989160095a767588eac1bedb599369a23b631396b0d7b8053d9fbefdad64ed7e",
+    "sdk/contest_harness/data.py": "b4337be78fd48154702ec34520448185c670979f6de2caeb37b0b358694b5508",
+    "sdk/contest_harness/errors.py": "34bade6079dd8ee3224313d4a6808f13598d7fe18dd0fe99c2a56aa375a5ea7a",
+    "sdk/contest_harness/predict.py": "2d6a4d5f5a5d41ed3103e7f2783bfd27c0e47581379e1d7390a09c5c28311df5",
+    "sdk/contest_harness/protocol.py": "3ecf411165153d51302f91acb5a5f9436916b1885fb984873bc42340e1c6452f",
+    "sdk/contest_harness/round.py": "2d9f359e99627b8ce2b83bf0cbce9ea0992f4a0edb5c21d5f03f1692f1d385da",
+    "sdk/contest_harness/transport.py": "ad44a367c6b75b2b0ea067dcdd9432834cb5dd3c739d994a62ec86dcb19888f8",
+    "app/adaptive_training.py": "5283c0f70466310218860cf1cba0ac0316ee35667d2750a863c303ad54160ab6",
+    "app/baseline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_a_guide_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/configs/A.json": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/data.py": "7b5f46170b910a7ae70c8c9556028548daa5d7a5e43be6a5b5d101a875b1e194",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/model.py": "381c4d99d4bf575d28cfcabd0c2c6ead8c10ff6a5ea588f1838f96ffb1abc980",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_a_guide_20261110_v1/baselines/train.py": "f3a860f92e6718f2afa5eb74d60b78013220e7c1ed0e5a9b5687e3df16527088",
+    "app/baseline/cpu_b_rul_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/configs/B.json": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/data.py": "7b5f46170b910a7ae70c8c9556028548daa5d7a5e43be6a5b5d101a875b1e194",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/model.py": "18a26c84c09892db9b8e0648bb889a7a55dd3662606c210a22b76e75a4ea276b",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_b_rul_20261110_v1/baselines/train.py": "392171878f4e10877db380007ccf2216558cd5eaf815351fafb0849bcfff9f2f",
+    "app/baseline/cpu_c_guide_20261110_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/__init__.py": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/configs/C.json": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/data.py": "7b5f46170b910a7ae70c8c9556028548daa5d7a5e43be6a5b5d101a875b1e194",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/model.py": "ae476fad0ec45e940c7fe297627318bd2ce21a2307522ef997d4e55a2b841a31",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/predict.py": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+    "app/baseline/cpu_c_guide_20261110_v1/baselines/train.py": "8a2ba94a51a3a65187991b7bfca76292d801b6635cbd6a2e205e19e85c937d0d",
+    "app/contest_submission.py": "3348c32229dc9a3f96fa639a41108c1b3576e8c957998397a34e7a37a5c852c4",
+    "app/drift/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/drift/drift_tools.py": "8f70c641cdeda505a86e9e2ec99744ce80e347a765d906ea246461358042f9ad",
+    "app/harness.py": "6ef17e7dfd73558daf8464f7be8b1e963ccf103c76638c623911ec5c334c93f5",
+    "app/optimization.py": "45d00dc690cb8419b69c7b90c36c1a7d7a4ebb566bca483031146cdca8b9b509",
+    "app/bearing_kernel.py": "675f94aa124ab2616f44c0226282a4d2afda4faedd0c0557ed10a18c5d6aec11",
+    "app/gas_discriminant.py": "341bcaf2625cd0bdd41721a3291acb453b70d4c5c97588cc298276e78e5b838c",
+    "app/ac_heads.py": "103333e45abf19973f41132307cb09a24b9e3af58dc71db553b32d2cdfad23c8",
+    "app/gas_relative_ridge.py": "c01e1f99714fe251c1f0ef444301dce2e754b4a2dca71b2190709b8167bc0057"
+  }
+}
